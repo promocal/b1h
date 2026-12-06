@@ -1,0 +1,72 @@
+{
+  "name": { "ar": "نور سعد", "en": "Nour Saad" },
+  "initials": "NS",
+  "title": { "ar": "مصمّمة منتجات رقمية", "en": "Product Designer" },
+  "location": { "ar": "بيروت، لبنان", "en": "Beirut, Lebanon" },
+  "summary": {
+    "ar": "مصمّمة منتجات بخبرة 5 سنين بتطبيقات الموبايل والويب. بحب حوّل المشاكل المعقّدة لشاشات بسيطة بيفهمها أي حدا من أول مرة.",
+    "en": "Product designer with 5 years of experience across mobile and web apps. I turn complicated problems into simple screens people understand on first use."
+  },
+  "experience": [
+    {
+      "role": { "ar": "مصمّمة منتجات أولى", "en": "Senior Product Designer" },
+      "company": "Wasla Pay",
+      "period": "2023 — Now",
+      "win": {
+        "ar": "أعدت تصميم خطوات فتح الحساب، فنزل وقت التسجيل من 9 دقايق لـ4، وزاد إكمال التسجيل 31%.",
+        "en": "Redesigned account sign-up: onboarding time dropped from 9 to 4 minutes and completion rose 31%."
+      }
+    },
+    {
+      "role": { "ar": "مصمّمة منتجات", "en": "Product Designer" },
+      "company": "Souk Online",
+      "period": "2021 — 2023",
+      "win": {
+        "ar": "بنيت نظام تصميم من 60 component، فصار إطلاق الشاشات الجديدة أسرع بمرّتين.",
+        "en": "Built a 60-component design system that made shipping new screens twice as fast."
+      }
+    },
+    {
+      "role": { "ar": "مصمّمة UI/UX", "en": "UI/UX Designer" },
+      "company": "Studio Arz",
+      "period": "2020 — 2021",
+      "win": {
+        "ar": "صمّمت 12 موقع لزبائن محليين، ونص الزباين رجعوا لمشروع تاني.",
+        "en": "Designed 12 websites for local clients; half of them came back for a second project."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "name": { "ar": "تطبيق دفع الفواتير", "en": "Bill-pay app" },
+      "desc": { "ar": "دفع الكهربا والانترنت بـ3 كبسات.", "en": "Pay electricity and internet bills in 3 taps." },
+      "tag": "Mobile"
+    },
+    {
+      "name": { "ar": "لوحة متابعة الطلبات", "en": "Order tracking dashboard" },
+      "desc": { "ar": "لوحة للتجّار بتبيّن وين كل طلب بلحظتو.", "en": "A live view for merchants showing where every order is." },
+      "tag": "Web"
+    },
+    {
+      "name": { "ar": "نظام تصميم «أرز»", "en": "“Arz” design system" },
+      "desc": { "ar": "ألوان وخطوط وcomponents بالعربي والإنكليزي.", "en": "Colors, type and components for Arabic and English." },
+      "tag": "System"
+    },
+    {
+      "name": { "ar": "تطبيق حجز ملاعب", "en": "Pitch booking app" },
+      "desc": { "ar": "حجز ملعب فوتبول بالحيّ بدقيقة.", "en": "Book a neighbourhood football pitch in a minute." },
+      "tag": "Mobile"
+    }
+  ],
+  "skills": ["Figma", "Prototyping", "User Research", "Design Systems", "Usability Testing", "HTML/CSS", "Arabic UX (RTL)"],
+  "languages": [
+    { "ar": "العربية — لغة أم", "en": "Arabic — native" },
+    { "ar": "الإنكليزية — ممتازة", "en": "English — fluent" },
+    { "ar": "الفرنسية — جيدة", "en": "French — good" }
+  ],
+  "contact": {
+    "email": "nour@example.com",
+    "linkedin": "linkedin.com/in/example",
+    "portfolio": "example.com/nour"
+  }
+}

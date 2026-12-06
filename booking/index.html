@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صالون شمس · Shams Barber — احجز</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --ink: #1F1A14;
+    --muted: #7B7166;
+    --accent: #B4651E;
+    --line: #EAE2D6;
+    --off: #CFC6BA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Geeza Pro", "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  html[lang="en"] body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px 120px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .sun { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: 22px; line-height: 1.2; }
+  .tag { color: var(--muted); font-size: 14px; }
+  .btn-lang { border: 1px solid var(--accent); background: transparent; color: var(--accent); font: inherit; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+
+  h2 { font-size: 15px; margin: 22px 0 10px; display: flex; gap: 8px; align-items: center; }
+  .n { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; display: grid; place-items: center; font-family: -apple-system, system-ui, sans-serif; }
+
+  .services { display: grid; gap: 8px; }
+  .svc { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; font: inherit; color: inherit; text-align: start; width: 100%; }
+  .svc small { color: var(--muted); display: block; font-size: 13px; }
+  .svc b { direction: ltr; }
+  .svc[aria-pressed="true"] { border-color: var(--accent); background: #FFF6EC; }
+
+  .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .days::-webkit-scrollbar { display: none; }
+  .day { flex: 0 0 64px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 0; text-align: center; cursor: pointer; font: inherit; color: inherit; }
+  .day b { display: block; font-size: 20px; font-family: -apple-system, system-ui, sans-serif; }
+  .day small { color: var(--muted); font-size: 12px; }
+  .day[aria-pressed="true"] { border-color: var(--accent); background: #FFF6EC; }
+
+  .times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .time { background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 0; font: 600 15px/1 -apple-system, system-ui, sans-serif; color: inherit; cursor: pointer; direction: ltr; }
+  .time[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .empty { color: var(--muted); font-size: 14px; }
+
+  input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+
+  .bar { position: fixed; inset-inline: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .book { display: block; width: 100%; max-width: 520px; margin: 0 auto; border: 0; border-radius: 14px; padding: 15px; font: inherit; font-size: 17px; font-weight: 700; background: #1F8A4C; color: #fff; cursor: pointer; }
+  .book:disabled { background: var(--off); cursor: not-allowed; }
+  .day:disabled { opacity: .45; cursor: not-allowed; }
+  .day:disabled b { text-decoration: line-through; }
+  .summary { margin-top: 22px; background: var(--card); border: 1.5px dashed var(--accent); border-radius: 14px; padding: 14px 16px; }
+  .summary div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .summary span:first-child { color: var(--muted); }
+  .summary b { direction: ltr; }
+  .demo { margin-top: 22px; color: var(--muted); font-size: 13px; text-align: center; }
+  .ics { margin-top: 10px; width: 100%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); border-radius: 12px; padding: 11px; font: inherit; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="sun" aria-hidden="true"></div>
+      <div><h1 id="name"></h1><div class="tag" id="tagline"></div></div>
+    </div>
+    <button class="btn-lang" id="lang" type="button">EN</button>
+  </div>
+
+  <h2><span class="n">1</span><span id="h1"></span></h2>
+  <div class="services" id="services"></div>
+
+  <h2><span class="n">2</span><span id="h2"></span></h2>
+  <div class="days" id="days"></div>
+
+  <h2><span class="n">3</span><span id="h3"></span></h2>
+  <div class="times" id="times"></div>
+
+  <h2><span class="n">4</span><span id="h4"></span></h2>
+  <input id="who" autocomplete="name">
+
+  <div class="summary" id="summary" hidden></div>
+  <button class="ics" id="ics" type="button" hidden></button>
+  <p class="demo" id="demo"></p>
+</div>
+<div class="bar"><button class="book" id="book" type="button" disabled></button></div>
+
+<script>
+(async () => {
+  const salon = await fetch("salon.json").then(r => r.json());
+  const q = new URLSearchParams(location.search);
+  const $ = id => document.getElementById(id);
+  const KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const T = {
+    ar: { other: "EN", h1: "اختار الخدمة", h2: "اختار اليوم", h3: "اختار الساعة", h4: "اسمك", ph: "مثلاً: سامي", book: "احجز على واتساب", min: "دقيقة", closed: "مسكّر هاليوم", pick: "اختار خدمة ويوم أوّل", locale: "ar-LB-u-nu-latn", noneLeft: "ما ضل مواعيد اليوم", sum: ["الخدمة", "الموعد", "المدة", "السعر"], ics: "زيد عالروزنامة 📅", off: "مسكّر", demo: "مثال: الصالون ورقم الواتساب وهميين، فالرسالة ما بتوصل لحدا." },
+    en: { other: "عربي", h1: "Choose a service", h2: "Choose a day", h3: "Choose a time", h4: "Your name", ph: "e.g. Sami", book: "Book on WhatsApp", min: "min", closed: "Closed this day", pick: "Pick a service and a day first", locale: "en-GB", noneLeft: "No times left today", sum: ["Service", "When", "Length", "Price"], ics: "Add to calendar 📅", off: "Closed", demo: "Sample: the salon and WhatsApp number are fictional, so the message reaches no one." }
+  };
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() + i); return d; });
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+  const state = {
+    lang: q.get("lang") === "en" ? "en" : "ar",
+    svc: q.get("svc") || null,
+    day: q.get("day") ? Number(q.get("day")) : null,
+    time: q.get("time") || null,
+    who: q.get("name") || ""
+  };
+
+  const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+  const toHM = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+  function slots() {
+    if (state.svc == null || state.day == null) return null;
+    const hours = salon.hours[KEYS[days[state.day].getDay()]];
+    if (!hours) return [];
+    const len = salon.services.find(s => s.id === state.svc).minutes;
+    const out = [];
+    const now = new Date();
+    const earliest = state.day === 0 ? now.getHours() * 60 + now.getMinutes() + 15 : 0;
+    for (let m = toMin(hours[0]); m + len <= toMin(hours[1]); m += salon.slotMinutes) if (m >= earliest) out.push(toHM(m));
+    return out;
+  }
+
+  function message() {
+    const s = salon.services.find(x => x.id === state.svc);
+    const d = days[state.day].toLocaleDateString(T[state.lang].locale, { weekday: "long", day: "numeric", month: "long" });
+    return state.lang === "ar"
+      ? `مرحبا، بدي احجز عند ${salon.name.ar}:\n• ${s.ar} (${s.minutes} دقيقة، $${s.price})\n• ${d} الساعة ${state.time}\n• الاسم: ${state.who}`
+      : `Hi, I'd like to book at ${salon.name.en}:\n• ${s.en} (${s.minutes} min, $${s.price})\n• ${d} at ${state.time}\n• Name: ${state.who}`;
+  }
+
+  const btn = (cls, pressed, html, on) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("aria-pressed", pressed); b.innerHTML = html; b.onclick = on; return b; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function render() {
+    const L = state.lang, t = T[L];
+    document.documentElement.lang = L;
+    document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+    $("lang").textContent = t.other;
+    $("demo").textContent = t.demo;
+    $("name").textContent = salon.name[L];
+    $("tagline").textContent = salon.tagline[L];
+    for (const k of ["h1", "h2", "h3", "h4"]) $(k).textContent = t[k];
+    $("who").placeholder = t.ph;
+    $("who").value = state.who;
+
+    $("services").replaceChildren(...salon.services.map(s =>
+      btn("svc", s.id === state.svc, `<span>${esc(s[L])}<small>${s.minutes} ${t.min}</small></span><b>$${s.price}</b>`,
+        () => { state.svc = s.id; state.time = null; render(); })));
+
+    $("days").replaceChildren(...days.map((d, i) => {
+      const closed = !salon.hours[KEYS[d.getDay()]];
+      const b = btn("day", i === state.day,
+        `<small>${esc(closed ? t.off : d.toLocaleDateString(t.locale, { weekday: "short" }))}</small><b>${d.getDate()}</b>`,
+        () => { state.day = i; state.time = null; render(); });
+      b.disabled = closed;
+      return b;
+    }));
+
+    const sl = slots();
+    const times = $("times");
+    if (sl == null) times.replaceChildren(Object.assign(document.createElement("p"), { className: "empty", textContent: t.pick }));
+    else if (sl.length === 0) times.replaceChildren(Object.assign(document.createElement("p"), { className: "empty", textContent: salon.hours[KEYS[days[state.day].getDay()]] ? t.noneLeft : t.closed }));
+    else times.replaceChildren(...sl.map(h => btn("time", h === state.time, h, () => { state.time = h; render(); })));
+
+    const ready = state.svc && state.day != null && state.time && state.who.trim();
+    $("book").disabled = !ready;
+    $("book").textContent = t.book;
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const t = T[state.lang], L = state.lang;
+    const full = state.svc && state.day != null && state.time;
+    $("summary").hidden = !full;
+    $("ics").hidden = !full;
+    if (!full) return;
+    const s = salon.services.find(x => x.id === state.svc);
+    const d = days[state.day].toLocaleDateString(t.locale, { weekday: "long", day: "numeric", month: "long" });
+    const rows = [[t.sum[0], esc(s[L])], [t.sum[1], `${esc(d)} · <b>${state.time}</b>`], [t.sum[2], `${s.minutes} ${t.min}`], [t.sum[3], `<b>$${s.price}</b>`]];
+    $("summary").innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("");
+    $("ics").textContent = t.ics;
+  }
+
+  function downloadIcs() {
+    const s = salon.services.find(x => x.id === state.svc);
+    const d = days[state.day];
+    const [h, m] = state.time.split(":").map(Number);
+    const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m);
+    const end = new Date(start.getTime() + s.minutes * 60000);
+    const f = x => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, "0")}${String(x.getDate()).padStart(2, "0")}T${String(x.getHours()).padStart(2, "0")}${String(x.getMinutes()).padStart(2, "0")}00`;
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shams Barber//Booking//EN", "BEGIN:VEVENT",
+      `UID:${f(start)}-${s.id}@shams-barber`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
+      `SUMMARY:${salon.name[state.lang]} — ${s[state.lang]}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "shams-barber.ics";
+    a.click();
+    window.__lastIcs = ics;
+  }
+
+  $("who").oninput = e => { state.who = e.target.value; $("book").disabled = !(state.svc && state.day != null && state.time && state.who.trim()); };
+  $("ics").onclick = downloadIcs;
+  $("lang").onclick = () => { state.lang = state.lang === "ar" ? "en" : "ar"; render(); };
+  $("book").onclick = () => { window.open(`https://wa.me/${salon.whatsapp}?text=${encodeURIComponent(message())}`, "_blank"); };
+  window.__booking = { state, message, slots };
+  render();
+})();
+</script>
+</body>
+</html>

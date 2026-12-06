@@ -1,0 +1,25 @@
+{
+  "name": { "ar": "صالون شمس", "en": "Shams Barber" },
+  "tagline": { "ar": "حلاقة مرتّبة، بلا انتظار", "en": "A sharp cut, no waiting" },
+  "city": { "ar": "بيروت", "en": "Beirut" },
+  "whatsapp": "96100000000",
+  "currency": "USD",
+  "slotMinutes": 30,
+  "services": [
+    { "id": "cut", "ar": "قصّة شعر", "en": "Haircut", "minutes": 30, "price": 10 },
+    { "id": "beard", "ar": "ترتيب دقن", "en": "Beard trim", "minutes": 20, "price": 6 },
+    { "id": "cutbeard", "ar": "قصّة + دقن", "en": "Haircut + beard", "minutes": 45, "price": 14 },
+    { "id": "shave", "ar": "حلاقة عالموس", "en": "Hot-towel shave", "minutes": 30, "price": 8 },
+    { "id": "kids", "ar": "قصّة ولاد (تحت 12)", "en": "Kids cut (under 12)", "minutes": 20, "price": 7 },
+    { "id": "color", "ar": "صبغة", "en": "Hair colour", "minutes": 60, "price": 20 }
+  ],
+  "hours": {
+    "mon": null,
+    "tue": ["10:00", "20:00"],
+    "wed": ["10:00", "20:00"],
+    "thu": ["10:00", "20:00"],
+    "fri": ["10:00", "21:00"],
+    "sat": ["09:00", "21:00"],
+    "sun": ["11:00", "17:00"]
+  }
+}

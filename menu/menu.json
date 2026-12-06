@@ -1,0 +1,225 @@
+{
+  "restaurant": {
+    "ar": "بيت ستي",
+    "en": "Beit Setti"
+  },
+  "tagline": {
+    "ar": "أكل البيت، متل ما كانت ستي تعملو",
+    "en": "Home cooking, the way grandma made it"
+  },
+  "currency": "USD",
+  "sections": [
+    {
+      "id": "mezze",
+      "ar": "مقبلات",
+      "en": "Mezze",
+      "items": [
+        {
+          "ar": "حمّص بطحينة",
+          "en": "Hummus",
+          "desc": {
+            "ar": "حمّص ناعم مع طحينة وزيت زيتون وحامض",
+            "en": "Smooth chickpeas with tahini, olive oil and lemon"
+          },
+          "price": 5
+        },
+        {
+          "ar": "متبّل",
+          "en": "Moutabal",
+          "desc": {
+            "ar": "باذنجان مشوي على الفحم مع طحينة وتوم",
+            "en": "Charcoal-grilled eggplant with tahini and garlic"
+          },
+          "price": 5
+        },
+        {
+          "ar": "تبّولة",
+          "en": "Tabbouleh",
+          "desc": {
+            "ar": "بقدونس ناعم، برغل، بندورة وحامض",
+            "en": "Finely chopped parsley, bulgur, tomato and lemon"
+          },
+          "price": 6
+        },
+        {
+          "ar": "فتّوش",
+          "en": "Fattoush",
+          "desc": {
+            "ar": "خضرة طازة مع خبز محمّص ودبس رمّان",
+            "en": "Fresh greens with toasted bread and pomegranate molasses"
+          },
+          "price": 6
+        },
+        {
+          "ar": "كبّة مقلية",
+          "en": "Fried Kibbeh",
+          "desc": {
+            "ar": "برغل ولحمة محشية لحمة وصنوبر، ٤ حبّات",
+            "en": "Bulgur and meat shells filled with meat and pine nuts, 4 pieces"
+          },
+          "price": 7
+        }
+      ],
+      "image": "img/mezze.jpg"
+    },
+    {
+      "id": "grill",
+      "ar": "مشاوي",
+      "en": "Grill",
+      "items": [
+        {
+          "ar": "شيش طاووق",
+          "en": "Shish Taouk",
+          "desc": {
+            "ar": "دجاج متبّل بالتوم والحامض، مع توم وبطاطا",
+            "en": "Garlic-lemon marinated chicken with toum and fries"
+          },
+          "price": 12
+        },
+        {
+          "ar": "كفتة مشوية",
+          "en": "Kafta Skewers",
+          "desc": {
+            "ar": "لحمة مفرومة مع بقدونس وبصل على الفحم",
+            "en": "Minced meat with parsley and onion over charcoal"
+          },
+          "price": 13
+        },
+        {
+          "ar": "لحم مشوي",
+          "en": "Lamb Kebab",
+          "desc": {
+            "ar": "قطع لحم غنم طرية مع بندورة وبصل مشوي",
+            "en": "Tender lamb cubes with grilled tomato and onion"
+          },
+          "price": 16
+        },
+        {
+          "ar": "مشاوي مشكّلة",
+          "en": "Mixed Grill",
+          "desc": {
+            "ar": "طاووق وكفتة ولحم، بيكفي شخصين",
+            "en": "Taouk, kafta and lamb, serves two"
+          },
+          "price": 24
+        },
+        {
+          "ar": "جوانح دجاج",
+          "en": "Chicken Wings",
+          "desc": {
+            "ar": "جوانح على الفحم بالتوم والكزبرة",
+            "en": "Charcoal wings with garlic and coriander"
+          },
+          "price": 9
+        }
+      ],
+      "image": "img/grill.jpg"
+    },
+    {
+      "id": "mains",
+      "ar": "أطباق رئيسية",
+      "en": "Mains",
+      "items": [
+        {
+          "ar": "مجدّرة",
+          "en": "Mujaddara",
+          "desc": {
+            "ar": "عدس وبرغل مع بصل مقرمش",
+            "en": "Lentils and bulgur topped with crispy onions"
+          },
+          "price": 8
+        },
+        {
+          "ar": "ملوخية بالدجاج",
+          "en": "Mloukhieh with Chicken",
+          "desc": {
+            "ar": "ملوخية مع دجاج ورز بشعيرية",
+            "en": "Jute leaves stew with chicken and vermicelli rice"
+          },
+          "price": 14
+        },
+        {
+          "ar": "كبّة بالصينية",
+          "en": "Baked Kibbeh",
+          "desc": {
+            "ar": "طبقتين كبّة محشيين لحمة وبصل، من الفرن",
+            "en": "Two layers of kibbeh filled with meat and onion, oven-baked"
+          },
+          "price": 13
+        },
+        {
+          "ar": "ورق عريش",
+          "en": "Stuffed Vine Leaves",
+          "desc": {
+            "ar": "ورق عنب محشي رز ولحمة مع ضلوع",
+            "en": "Vine leaves stuffed with rice and meat, cooked over lamb ribs"
+          },
+          "price": 15
+        },
+        {
+          "ar": "صيادية سمك",
+          "en": "Sayadieh",
+          "desc": {
+            "ar": "سمك أبيض مع رز بالبصل المكرمل وصنوبر",
+            "en": "White fish with caramelised-onion rice and pine nuts"
+          },
+          "price": 18
+        }
+      ],
+      "image": "img/mains.jpg"
+    },
+    {
+      "id": "dessert",
+      "ar": "حلو",
+      "en": "Dessert",
+      "items": [
+        {
+          "ar": "كنافة بالجبنة",
+          "en": "Knafeh",
+          "desc": {
+            "ar": "كنافة سخنة بالجبنة والقطر",
+            "en": "Warm cheese knafeh with sugar syrup"
+          },
+          "price": 6
+        },
+        {
+          "ar": "مهلّبية",
+          "en": "Mhalabieh",
+          "desc": {
+            "ar": "حليب بماء الزهر مع فستق حلبي",
+            "en": "Orange-blossom milk pudding with pistachio"
+          },
+          "price": 4
+        },
+        {
+          "ar": "نمّورة",
+          "en": "Namoura",
+          "desc": {
+            "ar": "سميد بالقطر واللوز",
+            "en": "Semolina cake soaked in syrup with almonds"
+          },
+          "price": 4
+        },
+        {
+          "ar": "معمول",
+          "en": "Maamoul",
+          "desc": {
+            "ar": "معمول بالتمر والجوز، ٣ حبّات",
+            "en": "Date and walnut cookies, 3 pieces"
+          },
+          "price": 5
+        },
+        {
+          "ar": "رز بحليب",
+          "en": "Rice Pudding",
+          "desc": {
+            "ar": "رز بحليب بارد مع قرفة",
+            "en": "Chilled rice pudding with cinnamon"
+          },
+          "price": 4
+        }
+      ],
+      "image": "img/dessert.jpg"
+    }
+  ]
+}
