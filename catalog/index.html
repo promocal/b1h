@@ -50,6 +50,7 @@
   .ln { display:flex; justify-content:space-between; font-size:14px; padding:6px 0; border-bottom:1px solid var(--line); }
   .ln.tot { font-weight:700; border-bottom:0; font-size:16px; }
   .ln span:last-child { font-family:"JetBrains Mono",monospace; direction:ltr; }
+  .ln i.ar { font-style:normal; font-family:"Noto Kufi Arabic",sans-serif; }
   .sheet form { padding:12px 0; }
   .sheet .send { width:100%; }
   .back { display:block; margin:10px auto 0; font:inherit; font-size:14px; background:none; border:0; color:var(--steel); }
@@ -120,7 +121,7 @@ function draw() {
       </div>
     </div>`).join("");
   $("replies").innerHTML = C.replies.map((r, i) => `
-    <div class="reply"><p>${r.ar.replace("{link}", location.href.split("?")[0])}</p><button data-c="${i}">نسخ</button></div>`).join("");
+    <div class="reply"><p>${r.ar.replace("{link}", `<bdi dir="ltr">${location.href.split("?")[0]}</bdi>`)}</p><button data-c="${i}">نسخ</button></div>`).join("");
   update();
 }
 
@@ -161,7 +162,7 @@ function sheet(open) {
   if (!open) return;
   const t = totals();
   $("lines").innerHTML = t.lines.map(l => `<div class="ln"><span>${l.it.ar} × ${l.q}</span><span>${C.currency}${l.sub}</span></div>`).join("")
-    + `<div class="ln"><span>التوصيل</span><span>${t.fee ? C.currency + t.fee : "ببلاش"}</span></div>`
+    + `<div class="ln"><span>التوصيل</span><span>${t.fee ? C.currency + t.fee : '<i class="ar">ببلاش</i>'}</span></div>`
     + `<div class="ln tot"><span>المجموع</span><span>${C.currency}${t.total}</span></div>`;
 }
 $("send").onclick = () => sheet(true);
