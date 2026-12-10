@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رامي ولينا · Rami &amp; Lina</title>
+<meta name="description" content="دعوة عرس — مثال وهمي من سلسلة «بنيتها بساعة».">
+<meta property="og:title" content="رامي ولينا · منعزمكن على عرسنا">
+<meta property="og:description" content="12 حزيران 2027 · برمانا — أكّدوا حضوركن.">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F1E7; --card: #FFFDF8; --ink: #2E3A2F; --muted: #7A806F;
+    --sage: #6F8466; --gold: #B08D57; --line: #E4DccB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: "Amiri", "Geeza Pro", serif; line-height: 1.6; }
+  html[lang="en"] body { font-family: "Cormorant Garamond", Georgia, serif; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 20px 48px; }
+  .top { display: flex; justify-content: flex-end; }
+  .lang { border: 1px solid var(--sage); color: var(--sage); background: transparent; font: inherit; font-size: 15px; padding: 2px 14px; border-radius: 999px; cursor: pointer; }
+
+  .hero { text-align: center; padding: 26px 0 22px; }
+  .leaf { width: 54px; height: 54px; margin: 0 auto 10px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); font-size: 24px; }
+  .invite { color: var(--muted); font-size: 18px; }
+  h1 { font-size: 52px; line-height: 1.15; font-weight: 700; margin: 6px 0; }
+  html[lang="en"] h1 { font-weight: 600; font-size: 50px; }
+  .date { font-size: 22px; color: var(--sage); font-weight: 700; }
+  .cd { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+  .cd div { min-width: 64px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 4px; text-align: center; }
+  .cd b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; line-height: 1.1; }
+  .cd span { font-size: 13px; color: var(--muted); }
+  .ics { display: inline-block; margin-top: 10px; margin-inline-start: 6px; color: var(--ink); border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+  .rule { width: 60px; height: 1px; background: var(--gold); margin: 18px auto; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 14px; }
+  .card h2 { font-size: 15px; letter-spacing: 1px; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+  .venue b { font-size: 20px; display: block; }
+  .venue span { color: var(--muted); }
+  .map { display: inline-block; margin-top: 10px; color: var(--sage); border: 1px solid var(--sage); border-radius: 999px; padding: 4px 16px; text-decoration: none; font-weight: 700; }
+  #sched > div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 18px; }
+  #sched > div:last-child { border-bottom: 0; }
+  .sched time { direction: ltr; color: var(--muted); font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; }
+
+  form label { display: block; font-size: 16px; color: var(--muted); margin: 12px 0 6px; }
+  input[type=text], textarea { width: 100%; font: inherit; font-size: 18px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+  textarea { min-height: 70px; resize: vertical; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice button, .count button { font: inherit; font-size: 18px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .choice button[aria-pressed="true"] { background: var(--sage); color: #fff; border-color: var(--sage); }
+  .count { display: flex; gap: 8px; }
+  .count button { flex: 1; font-family: "Cormorant Garamond", Georgia, serif; }
+  .count button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .send { width: 100%; margin-top: 18px; font: inherit; font-size: 20px; font-weight: 700; padding: 13px; border: 0; border-radius: 14px; background: var(--sage); color: #fff; cursor: pointer; }
+  .send:disabled { opacity: .45; cursor: default; }
+  .by { text-align: center; color: var(--muted); font-size: 15px; margin-top: 10px; }
+  .thanks { text-align: center; padding: 10px 0; }
+  .thanks b { font-size: 26px; display: block; }
+  .err { color: #8a5a2b; font-size: 15px; margin-top: 10px; text-align: center; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="lang" id="lang" type="button">EN</button></div>
+
+  <section class="hero">
+    <div class="leaf" aria-hidden="true">❦</div>
+    <p class="invite" id="invite"></p>
+    <h1 id="couple"></h1>
+    <p class="date" id="date"></p>
+    <div class="cd" id="cd"></div>
+  </section>
+
+  <div class="card venue">
+    <h2 id="h-venue"></h2>
+    <b id="venue"></b><span id="town"></span><br>
+    <a class="map" id="map" target="_blank" rel="noopener"></a><button class="ics" id="ics" type="button"></button>
+  </div>
+
+  <div class="card sched">
+    <h2 id="h-sched"></h2>
+    <div id="sched"></div>
+  </div>
+
+  <div class="card" id="rsvp">
+    <h2 id="h-rsvp"></h2>
+    <form id="form" novalidate>
+      <label for="who" id="l-who"></label>
+      <input type="text" id="who" autocomplete="name">
+      <label id="l-coming"></label>
+      <div class="choice">
+        <button type="button" data-v="yes" id="yes"></button>
+        <button type="button" data-v="no" id="no"></button>
+      </div>
+      <div id="countBox">
+        <label id="l-count"></label>
+        <div class="count" id="count"></div>
+      </div>
+      <label for="note" id="l-note"></label>
+      <textarea id="note"></textarea>
+      <button class="send" id="send" type="submit" disabled></button>
+      <p class="err" id="err" hidden></p>
+    </form>
+    <p class="by" id="by"></p>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(async () => {
+  const W = await fetch("wedding.json").then(r => r.json());
+  const q = new URLSearchParams(location.search);
+  const $ = id => document.getElementById(id);
+  const T = {
+    ar: { other: "EN", venue: "وين", sched: "البرنامج", rsvp: "أكّد حضورك", who: "اسمك", coming: "رح تكون معنا؟", yes: "أكيد جايين", no: "ما رح نقدر", count: "كم شخص؟", note: "كلمة للعرسان (اختياري)", send: "ابعت الرد", sending: "عم يبعت…", map: "افتح الخريطة", ics: "زيد عالروزنامة 📅", cd: ["يوم", "ساعة", "دقيقة", "ثانية"], by: d => `الرجاء الرد قبل ${d}`, thanksYes: "وصل ردّك، منشوفك بالعرس!", thanksNo: "وصل ردّك، رح نشتقلك.", fail: "ما زبط الإرسال. جرّب كمان مرة.", locale: "ar-LB-u-nu-latn", foot: "مثال: العرسان والمكان وهميين.", demo: "الردود بتنحفظ على تلفونك بس." },
+    en: { other: "عربي", venue: "Where", sched: "Schedule", rsvp: "RSVP", who: "Your name", coming: "Will you join us?", yes: "Joyfully accept", no: "Regretfully decline", count: "How many?", note: "A note for the couple (optional)", send: "Send reply", sending: "Sending…", map: "Open map", ics: "Add to calendar 📅", cd: ["days", "hrs", "min", "sec"], by: d => `Kindly reply by ${d}`, thanksYes: "Got it, see you at the wedding!", thanksNo: "Got it, we'll miss you.", fail: "Couldn't send. Please try again.", locale: "en-GB", foot: "Sample: the couple and venue are fictional.", demo: "Replies stay on your phone only." }
+  };
+  const S = { lang: q.get("lang") === "en" ? "en" : "ar", coming: null, count: 1, sent: null, busy: false };
+  const when = new Date(W.date);
+
+  function render() {
+    const L = S.lang, t = T[L];
+    document.documentElement.lang = L;
+    document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+    $("lang").textContent = t.other;
+    $("invite").textContent = W.invite[L];
+    $("couple").textContent = W.couple[L];
+    $("date").textContent = when.toLocaleDateString(t.locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " · " + when.toLocaleTimeString(t.locale, { hour: "2-digit", minute: "2-digit", hour12: false });
+    $("h-venue").textContent = t.venue; $("venue").textContent = W.venue.name[L]; $("town").textContent = W.venue.town[L];
+    $("map").textContent = t.map; $("map").href = W.venue.map; $("ics").textContent = t.ics;
+    tick();
+    $("h-sched").textContent = t.sched;
+    $("sched").replaceChildren(...W.schedule.map(s => { const d = document.createElement("div"); const a = document.createElement("span"); a.textContent = s[L]; const b = document.createElement("time"); b.textContent = s.time; d.append(a, b); return d; }));
+    $("h-rsvp").textContent = t.rsvp;
+    $("l-who").textContent = t.who; $("l-coming").textContent = t.coming; $("l-count").textContent = t.count; $("l-note").textContent = t.note;
+    $("yes").textContent = t.yes; $("no").textContent = t.no;
+    $("yes").setAttribute("aria-pressed", S.coming === "yes"); $("no").setAttribute("aria-pressed", S.coming === "no");
+    $("countBox").hidden = S.coming !== "yes";
+    $("count").replaceChildren(...Array.from({ length: W.maxGuests }, (_, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = i + 1; b.setAttribute("aria-pressed", S.count === i + 1); b.onclick = () => { S.count = i + 1; render(); }; return b; }));
+    $("send").textContent = S.busy ? t.sending : t.send;
+    $("send").disabled = S.busy || !$("who").value.trim() || !S.coming;
+    $("by").textContent = t.by(new Date(W.rsvpBy + "T12:00:00").toLocaleDateString(t.locale, { day: "numeric", month: "long" }));
+    $("foot").textContent = t.foot + (/^https?:/.test(W.rsvpEndpoint) ? "" : " " + t.demo);
+    if (S.sent) {
+      $("form").hidden = true;
+      let th = $("thanks");
+      if (!th) { th = document.createElement("div"); th.id = "thanks"; th.className = "thanks"; $("rsvp").insertBefore(th, $("by")); }
+      th.innerHTML = ""; const b = document.createElement("b"); b.textContent = S.sent === "yes" ? t.thanksYes : t.thanksNo; th.append(b);
+    }
+  }
+
+  function tick() {
+    const ms = Math.max(0, when - Date.now()), u = T[S.lang].cd;
+    const parts = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+    $("cd").replaceChildren(...parts.map((v, i) => { const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = String(v).padStart(2, "0"); const s = document.createElement("span"); s.textContent = u[i]; d.append(b, s); return d; }));
+  }
+  setInterval(tick, 1000);
+  $("ics").onclick = () => {
+    const z = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const end = new Date(when.getTime() + 5 * 36e5);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//B1H//Wedding//EN", "BEGIN:VEVENT", "UID:b1h-004-" + when.getTime() + "@promocal", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(when), "DTEND:" + z(end), "SUMMARY:" + W.couple[S.lang], "LOCATION:" + W.venue.name[S.lang] + ", " + W.venue.town[S.lang], "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "wedding.ics"; a.click();
+  };
+  $("yes").onclick = () => { S.coming = "yes"; render(); };
+  $("no").onclick = () => { S.coming = "no"; render(); };
+  $("who").oninput = render;
+  $("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; render(); };
+  $("form").onsubmit = async e => {
+    e.preventDefault();
+    if ($("send").disabled) return;
+    const payload = { name: $("who").value.trim(), coming: S.coming, guests: S.coming === "yes" ? S.count : 0, note: $("note").value.trim(), lang: S.lang };
+    S.busy = true; $("err").hidden = true; render();
+    try {
+      let j;
+      if (/^https?:/.test(W.rsvpEndpoint)) {
+        const r = await fetch(W.rsvpEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        j = await r.json();
+      } else {
+        // Demo mode (no sheet yet): keep the reply on this phone only.
+        const k = "b1h-rsvp-" + W.dashboardKey;
+        let rows = []; try { rows = JSON.parse(localStorage.getItem(k) || "[]"); } catch {}
+        rows.push({ time: new Date().toISOString(), ...payload });
+        try { localStorage.setItem(k, JSON.stringify(rows)); } catch {}
+        j = { ok: true };
+      }
+      if (!j.ok) throw new Error("not ok");
+      S.sent = S.coming;
+    } catch (err) {
+      $("err").textContent = T[S.lang].fail; $("err").hidden = false;
+    }
+    S.busy = false; render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

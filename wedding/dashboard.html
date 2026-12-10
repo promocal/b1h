@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>الردود · رامي ولينا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F6F1E7; --card: #FFFDF8; --ink: #2E3A2F; --muted: #7A806F; --sage: #6F8466; --gold: #B08D57; --line: #E4DCCB; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "Amiri", "Geeza Pro", serif; line-height: 1.5; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 18px 40px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { font-size: 30px; }
+  .upd { color: var(--muted); font-size: 14px; direction: ltr; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; text-align: center; }
+  .stat b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 40px; line-height: 1; }
+  .stat span { color: var(--muted); font-size: 15px; }
+  .stat.main { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .stat.main span { color: #EAF0E6; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .tabs button { font: inherit; font-size: 16px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; }
+  .row .top { display: flex; justify-content: space-between; gap: 10px; }
+  .row b { font-size: 19px; }
+  .pill { font-size: 14px; border-radius: 999px; padding: 0 10px; border: 1px solid; white-space: nowrap; }
+  .pill.yes { color: var(--sage); border-color: var(--sage); }
+  .pill.no { color: var(--muted); border-color: var(--line); }
+  .note { color: var(--muted); font-size: 16px; margin-top: 4px; }
+  .when { color: var(--muted); font-size: 13px; direction: ltr; text-align: left; }
+  .msg { text-align: center; color: var(--muted); padding: 30px 0; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1 id="title">الردود</h1><span class="upd" id="upd"></span></header>
+  <div class="stats">
+    <div class="stat main"><b id="n-guests">–</b><span>ضيف جايين</span></div>
+    <div class="stat"><b id="n-yes">–</b><span>رد «جايين»</span></div>
+    <div class="stat"><b id="n-no">–</b><span>ما رح يقدروا</span></div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button type="button" data-f="all" aria-pressed="true">الكل</button>
+    <button type="button" data-f="yes" aria-pressed="false">جايين</button>
+    <button type="button" data-f="no" aria-pressed="false">مش جايين</button>
+  </div>
+  <div id="list"><p class="msg">عم نجيب الردود…</p></div>
+  <footer>بيتحدّث كل 30 ثانية · مثال: العرسان والضيوف وهميين.</footer>
+</div>
+<script>
+(async () => {
+  const W = await fetch("wedding.json").then(r => r.json());
+  const key = new URLSearchParams(location.search).get("key") || "";
+  const $ = id => document.getElementById(id);
+  let rows = [], filter = "all";
+  $("title").textContent = "الردود · " + W.couple.ar;
+
+  const fmt = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); };
+
+  function draw() {
+    const yes = rows.filter(r => r.coming === "yes"), no = rows.filter(r => r.coming !== "yes");
+    $("n-guests").textContent = yes.reduce((a, r) => a + Number(r.guests || 0), 0);
+    $("n-yes").textContent = yes.length;
+    $("n-no").textContent = no.length;
+    const shown = (filter === "all" ? rows : filter === "yes" ? yes : no).slice().reverse();
+    if (!shown.length) { $("list").innerHTML = '<p class="msg">ما في ردود لهلّق.</p>'; return; }
+    $("list").replaceChildren(...shown.map(r => {
+      const d = document.createElement("div"); d.className = "row";
+      const top = document.createElement("div"); top.className = "top";
+      const n = document.createElement("b"); n.dir = "auto"; n.textContent = r.name;
+      const p = document.createElement("span"); p.className = "pill " + (r.coming === "yes" ? "yes" : "no");
+      p.textContent = r.coming === "yes" ? `جايين · ${r.guests}` : "مش جايين";
+      top.append(n, p); d.append(top);
+      if (r.note) { const t = document.createElement("p"); t.className = "note"; t.dir = "auto"; t.textContent = r.note; d.append(t); }
+      const w = document.createElement("div"); w.className = "when"; w.textContent = fmt(r.time); d.append(w);
+      return d;
+    }));
+  }
+
+  async function load() {
+    try {
+      let j;
+      if (/^https?:/.test(W.rsvpEndpoint)) j = await fetch(W.rsvpEndpoint + "?key=" + encodeURIComponent(key)).then(r => r.json());
+      else {
+        // Demo mode: replies sent from this phone only.
+        let rows = []; try { rows = JSON.parse(localStorage.getItem("b1h-rsvp-" + W.dashboardKey) || "[]"); } catch {}
+        j = key === W.dashboardKey ? { ok: true, rows } : { ok: false, error: "key" };
+      }
+      if (!j.ok) { $("list").innerHTML = '<p class="msg">' + (j.error === "key" ? "المفتاح غلط. افتح الرابط يلّي فيه ?key=" : "في مشكلة بالجدول.") + "</p>"; return; }
+      rows = j.rows; draw();
+      $("upd").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    } catch { $("list").innerHTML = '<p class="msg">ما قدرنا نوصل للجدول.</p>'; }
+  }
+
+  $("tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; for (const x of $("tabs").children) x.setAttribute("aria-pressed", x === b); draw(); };
+  load(); setInterval(load, 30000);
+})();
+</script>
+</body>
+</html>
