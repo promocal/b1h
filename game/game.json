@@ -1,0 +1,8 @@
+{
+  "title": { "ar": "ضوّي البناية", "en": "Light Up the Building" },
+  "rule": { "ar": "الشبابيك عم تطفي. دقّ على الشبّاك المطفي لتضوّيه. إذا طفيو 5 سوا، خلصت.", "en": "Windows keep going dark. Tap a dark window to light it. If 5 are dark at once, it's over." },
+  "grid": { "cols": 4, "rows": 6 },
+  "loseAt": 5,
+  "speed": { "startMs": 1100, "minMs": 320, "stepMs": 35 },
+  "colors": { "night": "#16213A", "lit": "#F2C14E", "dark": "#2B3552", "wall": "#D9CFC1" }
+}

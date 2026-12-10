@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>ضوّي البناية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#16213A; --lit:#F2C14E; --dark:#2B3552; --wall:#D9CFC1; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--night); color: #fff; font-family: "Noto Kufi Arabic", system-ui, sans-serif; overflow: hidden; touch-action: manipulation; }
+  .wrap { max-width: 440px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; padding: 18px 18px 22px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { font-size: 22px; margin: 0; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .score { font-size: 30px; }
+  .best { font-size: 12px; opacity: .7; text-align: left; }
+  .building { flex: 1; margin-top: 14px; background: var(--wall); border-radius: 8px 8px 0 0; padding: 14px; display: grid; gap: 10px; }
+  .win { border: 0; border-radius: 4px; background: var(--lit); transition: background .12s; }
+  .win.off { background: var(--dark); }
+  .ground { height: 10px; background: #0E1628; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; opacity: .5; }
+  .dots i.on { background: #fff; opacity: 1; }
+  .over { position: fixed; inset: 0; background: rgba(22,33,58,.92); display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; }
+  .over.show { display: flex; }
+  .over p { opacity: .8; line-height: 1.8; max-width: 320px; }
+  .btn { margin-top: 18px; border: 0; border-radius: 14px; padding: 14px 36px; font: inherit; font-weight: 700; font-size: 18px; background: var(--lit); color: var(--night); }
+  .building.warn { background: #B9AE9F; }
+  body { user-select: none; -webkit-user-select: none; }
+  .row { display: flex; gap: 10px; }
+  .btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+  .newbest { font-family: "JetBrains Mono", monospace; letter-spacing: .2em; font-size: 13px; color: var(--lit); min-height: 18px; }
+  .lang { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); font-family: "JetBrains Mono", monospace; font-size: 12px; color: #fff; opacity: .6; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 id="title"></h1>
+    <div><div class="score mono" id="score">0.0</div><div class="best mono" id="best"></div></div>
+  </div>
+  <div class="building" id="b"></div>
+  <div class="ground"></div>
+  <div class="dots" id="dots"></div>
+</div>
+<div class="over show" id="over">
+  <div class="newbest" id="nb"></div>
+  <h2 id="oTitle"></h2>
+  <p id="oText"></p>
+  <div class="row"><button class="btn" id="go">ابدأ</button><button class="btn ghost" id="share" style="display:none">شارك</button></div>
+  <a class="lang" id="lang" href="?lang=en">EN</a>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const EN = new URLSearchParams(location.search).get("lang") === "en";
+const T = EN ? { start: "Start", again: "Again", over: "The building went dark", held: s => `You held on for ${s} seconds.`, share: "Share", nb: "NEW BEST", msg: s => `I kept the building lit for ${s} seconds.` }
+             : { start: "ابدأ", again: "مرّة كمان", over: "انطفت البناية", held: s => `صمدت ${s} ثانية.`, share: "شارك", nb: "NEW BEST", msg: s => `ضوّيت البناية ${s} ثانية. قدّك؟` };
+let last = 0;
+let G, wins = [], timer = null, t0 = 0, delay = 0, raf = 0, playing = false;
+const best = () => parseFloat(localStorage.getItem("b1h-game-best") || "0");
+
+function build() {
+  const b = $("b"); b.innerHTML = "";
+  b.style.gridTemplateColumns = `repeat(${G.grid.cols}, 1fr)`;
+  wins = [];
+  for (let i = 0; i < G.grid.cols * G.grid.rows; i++) {
+    const w = document.createElement("button"); w.className = "win";
+    w.onpointerdown = e => { e.preventDefault(); if (playing && w.classList.contains("off")) { w.classList.remove("off"); dots(); } };
+    b.appendChild(w); wins.push(w);
+  }
+  $("dots").innerHTML = "<i></i>".repeat(G.loseAt);
+}
+function dark() { return wins.filter(w => w.classList.contains("off")).length; }
+function dots() { [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i < dark())); $("b").classList.toggle("warn", dark() >= G.loseAt - 1); }
+function tick() {
+  const lit = wins.filter(w => !w.classList.contains("off"));
+  if (lit.length) lit[Math.floor(Math.random() * lit.length)].classList.add("off");
+  dots();
+  if (dark() >= G.loseAt) return end();
+  delay = Math.max(G.speed.minMs, delay - G.speed.stepMs);
+  timer = setTimeout(tick, delay);
+}
+function loop() { $("score").textContent = ((performance.now() - t0) / 1000).toFixed(1); raf = requestAnimationFrame(loop); }
+function start() {
+  wins.forEach(w => w.classList.remove("off")); dots();
+  $("over").classList.remove("show");
+  playing = true; delay = G.speed.startMs; t0 = performance.now();
+  timer = setTimeout(tick, delay); loop();
+}
+function end() {
+  playing = false; clearTimeout(timer); cancelAnimationFrame(raf);
+  const s = (performance.now() - t0) / 1000; last = s;
+  $("score").textContent = s.toFixed(1);
+  const isBest = s > best();
+  if (isBest) localStorage.setItem("b1h-game-best", s.toFixed(1));
+  $("nb").textContent = isBest ? T.nb : "";
+  if (navigator.vibrate) navigator.vibrate(120);
+  $("best").textContent = "BEST " + best().toFixed(1);
+  $("oTitle").textContent = T.over;
+  $("oText").textContent = T.held(s.toFixed(1));
+  $("go").textContent = T.again;
+  $("share").style.display = "";
+  $("over").classList.add("show");
+}
+fetch("game.json").then(r => r.json()).then(j => {
+  G = j;
+  const L = EN ? "en" : "ar";
+  if (EN) { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; $("lang").textContent = "عربي"; $("lang").href = "?"; }
+  $("title").textContent = G.title[L];
+  $("oTitle").textContent = G.title[L];
+  $("oText").textContent = G.rule[L];
+  $("go").textContent = T.start; $("share").textContent = T.share;
+  $("best").textContent = "BEST " + best().toFixed(1);
+  build();
+});
+$("go").onclick = start;
+$("share").onclick = async () => {
+  const text = T.msg(last.toFixed(1)) + " " + location.href.split("?")[0];
+  try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); $("share").textContent = "✓"; } } catch {}
+};
+</script>
+</body>
+</html>
