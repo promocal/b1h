@@ -1,0 +1,15 @@
+{
+  "home": { "ar": "مصاريف البيت", "en": "Home expenses" },
+  "rate": 89500,
+  "currencies": ["USD", "LBP"],
+  "categories": [
+    { "id": "market", "icon": "🛒", "ar": "سوبرماركت", "en": "Groceries", "budget": 250 },
+    { "id": "generator", "icon": "⚡", "ar": "اشتراك موتير", "en": "Generator", "budget": 90 },
+    { "id": "fuel", "icon": "⛽", "ar": "بنزين", "en": "Fuel", "budget": 80 },
+    { "id": "internet", "icon": "📶", "ar": "إنترنت وخط", "en": "Internet & phone", "budget": 45 },
+    { "id": "bills", "icon": "💡", "ar": "كهربا ومي", "en": "Power & water", "budget": 40 },
+    { "id": "eatout", "icon": "🍽️", "ar": "أكل برّا", "en": "Eating out", "budget": 60 },
+    { "id": "health", "icon": "💊", "ar": "صحة ودوا", "en": "Health", "budget": 50 },
+    { "id": "other", "icon": "📦", "ar": "غيرو", "en": "Other", "budget": 40 }
+  ]
+}
