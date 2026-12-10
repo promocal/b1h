@@ -1,0 +1,23 @@
+{
+  "shop": { "ar": "مونة الضيعة", "en": "Village Pantry", "tag": { "ar": "مونة بيتية · توصيل ببيروت والمتن", "en": "Home-made pantry · delivery in Beirut & Metn" } },
+  "whatsapp": "",
+  "currency": "$",
+  "delivery": { "fee": 3, "freeOver": 40 },
+  "items": [
+    { "id": "zaatar", "ar": "زعتر بلدي", "en": "Za'atar mix", "size": "500g", "price": 8, "color": "#7A8B4A" },
+    { "id": "kishk", "ar": "كشك", "en": "Kishk", "size": "500g", "price": 9, "color": "#C9B48A" },
+    { "id": "oil", "ar": "زيت زيتون", "en": "Olive oil", "size": "1L", "price": 14, "color": "#9AA33C" },
+    { "id": "makdous", "ar": "مكدوس", "en": "Makdous", "size": "1kg", "price": 12, "color": "#5B3A4A" },
+    { "id": "jam", "ar": "مربّى تين", "en": "Fig jam", "size": "450g", "price": 6, "color": "#8C4A3A" },
+    { "id": "labneh", "ar": "لبنة مكعزلة", "en": "Labneh balls", "size": "1 jar", "price": 10, "color": "#E8E1D0" },
+    { "id": "molasses", "ar": "دبس رمّان", "en": "Pomegranate molasses", "size": "350ml", "price": 5, "color": "#6A1F2B" },
+    { "id": "freekeh", "ar": "فريكة", "en": "Freekeh", "size": "1kg", "price": 7, "color": "#8A7A4A" }
+  ],
+  "replies": [
+    { "ar": "أهلا وسهلا! الكتالوج كامل هون، بتختار وبتبعتلنا الطلب بكبسة: {link}", "en": "Welcome! The full catalog is here; pick and send us the order in one tap: {link}" },
+    { "ar": "التوصيل ببيروت والمتن، 3$، وببلاش فوق الـ40$.", "en": "Delivery in Beirut & Metn: $3, free over $40." },
+    { "ar": "منفتح من الاتنين للسبت، من 9 الصبح لـ7 المسا.", "en": "Open Monday to Saturday, 9am to 7pm." },
+    { "ar": "الدفع كاش عند التسليم.", "en": "Payment: cash on delivery." },
+    { "ar": "وصلنا طلبك، شكراً! منأكّدلك الوقت بعد شوي.", "en": "Got your order, thank you! We'll confirm the time shortly." }
+  ]
+}

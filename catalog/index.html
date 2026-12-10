@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مونة الضيعة · كتالوج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F4F2EE; --card:#FFFFFF; --ink:#141414; --steel:#6B6B6B; --line:#E2DED6; --green:#1F5E46; --green2:#E4EEE8; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Kufi Arabic",system-ui,sans-serif; }
+  body { padding-bottom:120px; }
+  header { padding:22px 18px 10px; }
+  h1 { margin:0; font-size:26px; font-weight:700; }
+  .tag { color:var(--steel); font-size:14px; margin-top:4px; }
+  .tabs { display:flex; gap:8px; padding:10px 18px; }
+  .tabs button { flex:1; font:inherit; font-size:14px; padding:10px; border:1px solid var(--line); background:var(--card); border-radius:10px; color:var(--ink); }
+  .tabs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:8px 18px; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .sw { height:78px; }
+  .info { padding:10px 12px 12px; display:flex; flex-direction:column; gap:2px; flex:1; }
+  .name { font-weight:700; font-size:15px; }
+  .size { color:var(--steel); font-size:12px; }
+  .row { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:10px; }
+  .price { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:15px; direction:ltr; }
+  .qty { display:flex; align-items:center; gap:6px; }
+  .qty button { width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:var(--paper); font:inherit; font-size:18px; line-height:1; color:var(--ink); }
+  .qty button.add { background:var(--green); color:#fff; border-color:var(--green); }
+  .qty span { font-family:"JetBrains Mono",monospace; min-width:16px; text-align:center; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:12px 18px calc(12px + env(safe-area-inset-bottom)); display:flex; gap:12px; align-items:center; }
+  .sum { flex:1; }
+  .sum b { font-family:"JetBrains Mono",monospace; font-size:20px; direction:ltr; display:inline-block; }
+  .sum div { color:var(--steel); font-size:12px; }
+  .send { font:inherit; font-weight:700; font-size:15px; background:var(--green); color:#fff; border:0; border-radius:12px; padding:13px 18px; }
+  .send:disabled { opacity:.35; }
+  form { padding:6px 18px; display:grid; gap:8px; }
+  form input { font:inherit; font-size:15px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); }
+  .replies { padding:8px 18px; display:grid; gap:10px; }
+  .reply { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start; }
+  .reply p { margin:0; flex:1; font-size:14px; line-height:1.7; }
+  .reply button { font:inherit; font-size:13px; border:1px solid var(--line); background:var(--paper); border-radius:9px; padding:6px 10px; color:var(--ink); white-space:nowrap; }
+  .item.in { border-color:var(--green); box-shadow:0 0 0 1px var(--green) inset; }
+  .free { margin:4px 18px 0; font-size:13px; color:var(--green); background:var(--green2); border-radius:10px; padding:8px 12px; }
+  .shade { position:fixed; inset:0; background:rgba(20,20,20,.35); }
+  .sheet { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-radius:18px 18px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); max-height:85vh; overflow:auto; }
+  .sheet h2 { margin:0 0 10px; font-size:18px; }
+  .ln { display:flex; justify-content:space-between; font-size:14px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .ln.tot { font-weight:700; border-bottom:0; font-size:16px; }
+  .ln span:last-child { font-family:"JetBrains Mono",monospace; direction:ltr; }
+  .sheet form { padding:12px 0; }
+  .sheet .send { width:100%; }
+  .back { display:block; margin:10px auto 0; font:inherit; font-size:14px; background:none; border:0; color:var(--steel); }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="shop"></h1>
+  <div class="tag" id="tag"></div>
+</header>
+<div class="tabs">
+  <button id="tCat" class="on">الكتالوج</button>
+  <button id="tRep">ردود جاهزة</button>
+</div>
+
+<section id="cat">
+  <div class="grid" id="grid"></div>
+  <div class="free hide" id="free"></div>
+</section>
+
+<section id="rep" class="hide">
+  <div class="replies" id="replies"></div>
+</section>
+
+<div class="bar" id="bar">
+  <div class="sum"><b id="total">$0</b><div id="note">اختار شي من الكتالوج</div></div>
+  <button class="send" id="send" disabled>بعت الطلب عالواتساب</button>
+</div>
+
+<div class="shade hide" id="shade"></div>
+<div class="sheet hide" id="sheet">
+  <h2>طلبك</h2>
+  <div id="lines"></div>
+  <form id="who" onsubmit="return false">
+    <input id="name" placeholder="الاسم" autocomplete="name">
+    <input id="area" placeholder="المنطقة / العنوان">
+  </form>
+  <button class="send" id="go">بعت عالواتساب</button>
+  <button class="back" id="back">رجوع للكتالوج</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let C, cart = {};
+// keep "$3" left-to-right inside Arabic text
+const money = n => "\u2066" + C.currency + n + "\u2069";
+
+fetch("catalog.json").then(r => r.json()).then(d => { C = d; draw(); });
+
+function draw() {
+  $("shop").textContent = C.shop.ar;
+  $("tag").textContent = C.shop.tag.ar;
+  $("grid").innerHTML = C.items.map(it => `
+    <div class="item" id="i-${it.id}">
+      <div class="sw" style="background:${it.color}"></div>
+      <div class="info">
+        <div class="name">${it.ar}</div>
+        <div class="size">${it.size}</div>
+        <div class="row">
+          <span class="price">${money(it.price)}</span>
+          <span class="qty">
+            <button data-m="${it.id}">−</button>
+            <span id="q-${it.id}">0</span>
+            <button class="add" data-p="${it.id}">+</button>
+          </span>
+        </div>
+      </div>
+    </div>`).join("");
+  $("replies").innerHTML = C.replies.map((r, i) => `
+    <div class="reply"><p>${r.ar.replace("{link}", location.href.split("?")[0])}</p><button data-c="${i}">نسخ</button></div>`).join("");
+  update();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.p) { cart[b.dataset.p] = (cart[b.dataset.p] || 0) + 1; update(); }
+  if (b.dataset.m && cart[b.dataset.m]) { cart[b.dataset.m]--; update(); }
+  if (b.dataset.c) {
+    navigator.clipboard.writeText(C.replies[b.dataset.c].ar.replace("{link}", location.href.split("?")[0]));
+    b.textContent = "انتسخ ✓"; setTimeout(() => b.textContent = "نسخ", 1200);
+  }
+});
+
+function totals() {
+  const lines = C.items.filter(it => cart[it.id] > 0).map(it => ({ it, q: cart[it.id], sub: cart[it.id] * it.price }));
+  const items = lines.reduce((a, l) => a + l.sub, 0);
+  const fee = items === 0 || items >= C.delivery.freeOver ? 0 : C.delivery.fee;
+  return { lines, items, fee, total: items + fee };
+}
+
+function update() {
+  C.items.forEach(it => {
+    $("q-" + it.id).textContent = cart[it.id] || 0;
+    $("i-" + it.id).classList.toggle("in", cart[it.id] > 0);
+  });
+  const t = totals();
+  $("total").textContent = money(t.total);
+  $("note").textContent = t.items === 0 ? "اختار شي من الكتالوج"
+    : t.fee ? `معها توصيل ${money(t.fee)}` : "التوصيل ببلاش";
+  $("send").disabled = t.items === 0;
+  const left = C.delivery.freeOver - t.items;
+  $("free").classList.toggle("hide", t.items === 0);
+  $("free").textContent = left > 0 ? `زيد ${money(left)} والتوصيل ببلاش` : "✓ التوصيل ببلاش";
+}
+
+function sheet(open) {
+  $("sheet").classList.toggle("hide", !open); $("shade").classList.toggle("hide", !open);
+  if (!open) return;
+  const t = totals();
+  $("lines").innerHTML = t.lines.map(l => `<div class="ln"><span>${l.it.ar} × ${l.q}</span><span>${C.currency}${l.sub}</span></div>`).join("")
+    + `<div class="ln"><span>التوصيل</span><span>${t.fee ? C.currency + t.fee : "ببلاش"}</span></div>`
+    + `<div class="ln tot"><span>المجموع</span><span>${C.currency}${t.total}</span></div>`;
+}
+$("send").onclick = () => sheet(true);
+$("back").onclick = $("shade").onclick = () => sheet(false);
+
+function message() {
+  const t = totals();
+  return [
+    `طلب جديد من ${C.shop.ar}`,
+    ...t.lines.map(l => `• ${l.it.ar} (${l.it.size}) × ${l.q} = ${money(l.sub)}`),
+    `التوصيل: ${t.fee ? money(t.fee) : "ببلاش"}`,
+    `المجموع: ${money(t.total)}`,
+    $("name").value && `الاسم: ${$("name").value}`,
+    $("area").value && `العنوان: ${$("area").value}`
+  ].filter(Boolean).join("\n");
+}
+// no number in catalog.json yet: WhatsApp opens and you pick the chat
+$("go").onclick = () => location.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(message())}`;
+
+$("tCat").onclick = () => tab(true);
+$("tRep").onclick = () => tab(false);
+function tab(cat) {
+  $("tCat").classList.toggle("on", cat); $("tRep").classList.toggle("on", !cat);
+  $("cat").classList.toggle("hide", !cat); $("rep").classList.toggle("hide", cat);
+  $("bar").classList.toggle("hide", !cat);
+}
+</script>
+</body>
+</html>
