@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد فواتير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EEF0F3; --card:#FFFFFF; --ink:#1B2333; --muted:#6B7385; --line:#DCE0E7; --navy:#22355E; --navy-soft:#E3E8F3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Kufi Arabic", system-ui, sans-serif; }
+  body { padding: 16px; max-width: 560px; margin: 0 auto; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  h1 { font-size: 20px; margin: 4px 0 14px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .box h2 { font-size: 14px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 15px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  .item { display: grid; grid-template-columns: 1fr 64px 86px 30px; gap: 6px; margin-bottom: 6px; }
+  .item input { padding: 8px; }
+  .item .x { border: 0; background: transparent; color: var(--muted); font-size: 20px; }
+  .add { width: 100%; border: 1px dashed var(--navy); background: var(--navy-soft); color: var(--navy); border-radius: 10px; padding: 9px; font: inherit; font-weight: 600; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .print { position: sticky; bottom: 12px; width: 100%; border: 0; border-radius: 14px; padding: 14px; font: inherit; font-weight: 700; font-size: 16px; background: var(--navy); color: #fff; margin: 6px 0 16px; box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+  /* the paper */
+  .paper { background: #fff; border-radius: 4px; box-shadow: 0 10px 30px rgba(20,30,50,.12); padding: 28px 24px; aspect-ratio: 210 / 297; font-size: 12px; display: flex; flex-direction: column; }
+  .ph { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--navy); padding-bottom: 14px; }
+  .ph .biz { font-weight: 700; font-size: 17px; }
+  .ph .meta { color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .ph .title { text-align: left; }
+  .ph .title b { display: block; font-size: 22px; color: var(--navy); letter-spacing: .02em; }
+  .to { margin: 16px 0; display: flex; justify-content: space-between; font-size: 12px; }
+  .to .k { color: var(--muted); font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: start; font-size: 11px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 6px 4px; }
+  td { padding: 8px 4px; border-bottom: 1px solid var(--line); }
+  td.n, th.n { text-align: end; }
+  .tot { margin-top: 14px; margin-inline-start: auto; width: 60%; }
+  .tot div { display: flex; justify-content: space-between; padding: 4px 0; }
+  .tot .grand { border-top: 2px solid var(--navy); margin-top: 4px; padding-top: 8px; font-weight: 700; font-size: 15px; color: var(--navy); }
+  .note { margin-top: auto; color: var(--muted); font-size: 11px; border-top: 1px solid var(--line); padding-top: 10px; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; padding: 0; max-width: none; }
+    .form, .print, h1 { display: none !important; }
+    .paper { box-shadow: none; border-radius: 0; width: 210mm; height: 297mm; aspect-ratio: auto; padding: 18mm 16mm; font-size: 13px; }
+  }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 22px; margin-bottom: 8px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .tot .sub { color: var(--muted); font-size: 11px; }
+  .lbp { text-align: end; color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+</style>
+</head>
+<body>
+<h1>مولّد فواتير</h1>
+
+<div class="form">
+  <div class="box">
+    <h2>المحل</h2>
+    <label>الاسم</label><input id="bName">
+    <div class="row2"><div><label>التلفون</label><input id="bPhone" dir="ltr"></div><div><label>المدينة</label><input id="bCity"></div></div>
+  </div>
+  <div class="box">
+    <h2>الزبون</h2>
+    <div class="row2"><div><label>الاسم</label><input id="cName"></div><div><label>العنوان</label><input id="cAddr"></div></div>
+  </div>
+  <div class="box">
+    <h2>البنود</h2>
+    <div id="items"></div>
+    <button class="add" id="addItem">+ زيد بند</button>
+    <div class="row2">
+      <div><label>العملة</label><select id="cur"><option value="USD">دولار $</option><option value="LBP">ليرة ل.ل.</option></select></div>
+      <div><label>رقم الفاتورة</label><input id="num" dir="ltr"></div>
+    </div>
+    <div class="row3">
+      <div><label>خصم %</label><input id="disc" type="number" min="0" max="100" class="mono"></div>
+      <div><label>TVA %</label><input id="vat" type="number" min="0" max="100" class="mono"></div>
+      <div><label>سعر الصرف</label><input id="rate" type="number" min="1" class="mono"></div>
+    </div>
+    <label>ملاحظة</label><input id="note">
+  </div>
+</div>
+
+<button class="print" id="print">نزّل PDF</button>
+<p class="foot">مثال: المحل والزبون وهميين. معلومات محلّك بتنحفظ على هالتلفون بس.</p>
+
+<div class="paper" id="paper">
+  <div class="ph">
+    <div><div class="logo" id="pLogo"></div><div class="biz" id="pBiz"></div><div class="meta" id="pMeta"></div></div>
+    <div class="title"><b>فاتورة</b><div class="meta mono" id="pNum"></div></div>
+  </div>
+  <div class="to">
+    <div><div class="k">إلى</div><div id="pClient"></div></div>
+    <div style="text-align:left"><div class="k">التاريخ · الاستحقاق</div><div class="mono" id="pDates"></div></div>
+  </div>
+  <table><thead><tr><th>البند</th><th class="n">الكمية</th><th class="n">السعر</th><th class="n">المجموع</th></tr></thead><tbody id="pRows"></tbody></table>
+  <div class="tot" id="pTot"></div>
+  <div class="note" id="pNote"></div>
+</div>
+
+<script>
+let D;
+const $ = id => document.getElementById(id);
+const money = n => D.currency === "USD" ? "$" + n.toFixed(2) : "\u2066" + Math.round(n).toLocaleString("en-US") + "\u2069 \u2067ل.ل.\u2069";
+const day = d => d.toLocaleDateString("en-GB");
+
+function drawItems() {
+  $("items").innerHTML = "";
+  D.items.forEach((it, i) => {
+    const r = document.createElement("div"); r.className = "item";
+    r.innerHTML = `<input placeholder="الوصف"><input type="number" min="1" class="mono"><input type="number" min="0" class="mono"><button class="x">×</button>`;
+    const [d, q, p] = r.querySelectorAll("input");
+    d.value = it.desc; q.value = it.qty; p.value = it.price;
+    d.oninput = () => { it.desc = d.value; paint(); };
+    q.oninput = () => { it.qty = parseFloat(q.value) || 0; paint(); };
+    p.oninput = () => { it.price = parseFloat(p.value) || 0; paint(); };
+    r.querySelector(".x").onclick = () => { D.items.splice(i, 1); drawItems(); paint(); };
+    $("items").appendChild(r);
+  });
+}
+
+function paint() {
+  $("pBiz").textContent = $("bName").value;
+  $("pMeta").innerHTML = ""; [[$("bCity").value, "auto"], [$("bPhone").value, "ltr"]].forEach(([t, dir]) => { const d = document.createElement("div"); d.textContent = t; d.dir = dir; d.style.textAlign = "right"; $("pMeta").appendChild(d); });
+  $("pNum").textContent = $("num").value;
+  $("pClient").innerHTML = ""; [$("cName").value, $("cAddr").value].forEach(t => { const d = document.createElement("div"); d.textContent = t; $("pClient").appendChild(d); });
+  const now = new Date(), due = new Date(now.getTime() + D.dueDays * 864e5);
+  $("pDates").textContent = day(now) + " · " + day(due);
+  D.currency = $("cur").value;
+  $("pRows").innerHTML = "";
+  let total = 0;
+  D.items.forEach(it => {
+    const sum = it.qty * it.price; total += sum;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td></td><td class="n mono">${it.qty}</td><td class="n mono">${money(it.price)}</td><td class="n mono">${money(sum)}</td>`;
+    tr.firstChild.textContent = it.desc;
+    $("pRows").appendChild(tr);
+  });
+  const disc = Math.min(100, parseFloat($("disc").value) || 0), vat = parseFloat($("vat").value) || 0;
+  D.rate = parseFloat($("rate").value) || D.rate;
+  const dAmt = total * disc / 100, base = total - dAmt, vAmt = base * vat / 100, grand = base + vAmt;
+  const lines = [["المجموع قبل", money(total), "sub"]];
+  if (disc) lines.push([`خصم \u2066${disc}%\u2069`, "−" + money(dAmt), "sub"]);
+  if (vat) lines.push([`TVA \u2066${vat}%\u2069`, money(vAmt), "sub"]);
+  lines.push(["المجموع", money(grand), "grand"]);
+  $("pTot").innerHTML = "";
+  lines.forEach(([k, v, c]) => { const d = document.createElement("div"); d.className = c; d.innerHTML = `<span></span><span class="mono" dir="ltr"></span>`; d.firstChild.textContent = k; d.lastChild.textContent = v; $("pTot").appendChild(d); });
+  const l = document.createElement("div"); l.className = "lbp mono";
+  if (D.currency === "USD") l.innerHTML = `≈ <bdi dir="ltr">${Math.round(grand * D.rate).toLocaleString("en-US")}</bdi> <bdi dir="rtl" style="font-family:'Noto Kufi Arabic'">ل.ل.</bdi> · <bdi dir="ltr">${D.rate.toLocaleString("en-US")}</bdi>`;
+  else l.innerHTML = `≈ <bdi dir="ltr">$${(grand / D.rate).toFixed(2)}</bdi>`;
+  l.dir = "rtl"; $("pTot").appendChild(l);
+  $("pLogo").textContent = ($("bName").value.trim().replace(/^(استوديو|مطعم|محل|مكتب)\s+/, "")[0] || "·");
+  localStorage.setItem("b1h-invoice-biz", JSON.stringify({ name: $("bName").value, phone: $("bPhone").value, city: $("bCity").value, num: $("num").value, rate: D.rate }));
+  $("pNote").textContent = $("note").value;
+}
+
+fetch("invoice.json").then(r => r.json()).then(j => {
+  D = j;
+  $("bName").value = D.business.name.ar; $("bPhone").value = D.business.phone; $("bCity").value = D.business.city.ar;
+  $("cName").value = D.client.name; $("cAddr").value = D.client.address;
+  $("num").value = D.number; $("note").value = D.note; $("cur").value = D.currency;
+  $("disc").value = 0; $("vat").value = 0; $("rate").value = D.rate;
+  try { const b = JSON.parse(localStorage.getItem("b1h-invoice-biz") || "null"); if (b) { $("bName").value = b.name; $("bPhone").value = b.phone; $("bCity").value = b.city; $("num").value = b.num; $("rate").value = b.rate; } } catch {}
+  ["bName", "bPhone", "bCity", "cName", "cAddr", "num", "note", "disc", "vat", "rate"].forEach(id => $(id).oninput = paint);
+  $("cur").onchange = () => {
+    const to = $("cur").value, r = parseFloat($("rate").value) || D.rate;
+    if (to !== D.currency) D.items.forEach(it => { it.price = to === "LBP" ? Math.round(it.price * r) : Math.round(it.price / r * 100) / 100; });
+    D.currency = to; drawItems(); paint();
+  };
+  drawItems(); paint();
+});
+$("addItem").onclick = () => { D.items.push({ desc: "", qty: 1, price: 0 }); drawItems(); paint(); };
+$("print").onclick = () => window.print();
+window.addEventListener("afterprint", () => {
+  const m = $("num").value.match(/^(.*?)(\d+)$/);
+  if (m) { $("num").value = m[1] + String(parseInt(m[2], 10) + 1).padStart(m[2].length, "0"); paint(); }
+});
+</script>
+</body>
+</html>
