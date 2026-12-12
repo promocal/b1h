@@ -1,0 +1,58 @@
+{
+  "demo": true,
+  "title": { "ar": "شقة للإيجار ببدارو", "en": "Flat for rent in Badaro" },
+  "area": { "ar": "بدارو، بيروت", "en": "Badaro, Beirut" },
+  "price": 850,
+  "currency": "$",
+  "size": 120,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "floor": 4,
+  "floors": 7,
+  "lift": true,
+  "furnished": { "ar": "مفروشة جزئياً", "en": "Partly furnished" },
+  "available": { "ar": "فاضية من 1 آذار 2027", "en": "Free from 1 March 2027" },
+  "power": {
+    "edl": { "ar": "كهرباء الدولة: حوالي 4 لـ6 ساعات باليوم", "en": "State power: about 4 to 6 hours a day" },
+    "generator": { "ar": "اشتراك مولّد 10 أمبير، 24/24، عالعدّاد، مش ضمن الإيجار", "en": "Generator: 10 A, 24/7, metered, not in the rent" },
+    "lift": { "ar": "الأسانسور ماشي عالمولّد", "en": "The lift runs on the generator" }
+  },
+  "water": { "ar": "مي الدولة 3 مرات بالأسبوع + خزّان 2 m³ عالسطح", "en": "State water 3 times a week + 2 m³ roof tank" },
+  "parking": { "ar": "موقف واحد تحت البناية", "en": "One parking spot under the building" },
+  "included": [
+    { "ar": "براد", "en": "Fridge" },
+    { "ar": "غاز وفرن", "en": "Cooker and oven" },
+    { "ar": "غسّالة", "en": "Washing machine" },
+    { "ar": "3 مكيّفات", "en": "3 AC units" },
+    { "ar": "سخّان شمسي", "en": "Solar water heater" },
+    { "ar": "خزاين بغرف النوم", "en": "Bedroom wardrobes" }
+  ],
+  "monthly": [
+    { "ar": "الإيجار", "en": "Rent", "usd": 850 },
+    { "ar": "مصاريف البناية (ناطور، تنضيف، أسانسور)", "en": "Building fees (concierge, cleaning, lift)", "usd": 40 },
+    { "ar": "المولّد", "en": "Generator", "usd": null, "note": { "ar": "حسب العدّاد", "en": "by meter" } }
+  ],
+  "deposit": { "usd": 850, "ar": "تأمين شهر واحد، بيرجع بآخر العقد", "en": "One month deposit, returned at the end of the lease" },
+  "terms": [
+    { "ar": "عقد سنة، بيتجدّد", "en": "One-year lease, renewable" },
+    { "ar": "الدفع كل 3 أشهر سلف", "en": "Rent paid 3 months in advance" },
+    { "ar": "بلا تدخين جوّا الشقة", "en": "No smoking inside" }
+  ],
+  "rooms": [
+    { "id": "balcony", "ar": "برندة", "en": "Balcony", "x": 0, "y": 0, "w": 7, "h": 2 },
+    { "id": "entry", "ar": "مدخل", "en": "Entrance", "x": 7, "y": 0, "w": 5, "h": 2 },
+    { "id": "living", "ar": "صالون وسفرة", "en": "Living & dining", "x": 0, "y": 2, "w": 7, "h": 5 },
+    { "id": "master", "ar": "غرفة نوم 1", "en": "Bedroom 1", "x": 7, "y": 2, "w": 5, "h": 4 },
+    { "id": "kitchen", "ar": "مطبخ", "en": "Kitchen", "x": 0, "y": 7, "w": 5, "h": 3 },
+    { "id": "bath2", "ar": "حمّام 2", "en": "Bath 2", "x": 5, "y": 7, "w": 2, "h": 3 },
+    { "id": "bath1", "ar": "حمّام 1", "en": "Bath 1", "x": 7, "y": 6, "w": 2, "h": 4 },
+    { "id": "bed2", "ar": "غرفة نوم 2", "en": "Bedroom 2", "x": 9, "y": 6, "w": 3, "h": 4 }
+  ],
+  "photos": [
+    { "ar": "الصالون", "en": "Living room" },
+    { "ar": "المطبخ", "en": "Kitchen" },
+    { "ar": "غرفة النوم", "en": "Bedroom" },
+    { "ar": "المنظر من البرندة", "en": "View from the balcony" }
+  ],
+  "contact": { "whatsapp": "96100000000", "name": { "ar": "المالك", "en": "The owner" } }
+}

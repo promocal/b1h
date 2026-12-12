@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شقة للإيجار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F5F3EE; --card:#FFFFFF; --ink:#16181D; --steel:#6A6D73; --line:#E1DDD4; --navy:#1F3A5F; --navy2:#E6ECF3; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Kufi Arabic",system-ui,sans-serif; }
+  body { padding-bottom:110px; }
+  .num { font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:isolate; }
+  header { padding:18px 18px 6px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  h1 { margin:0; font-size:23px; font-weight:700; line-height:1.5; }
+  .area { color:var(--steel); font-size:14px; }
+  .lang { font:inherit; font-size:13px; border:1px solid var(--line); background:var(--card); border-radius:9px; padding:6px 10px; color:var(--ink); }
+  .price { padding:4px 18px 10px; display:flex; align-items:baseline; gap:8px; }
+  .price b { font-size:34px; }
+  .price span { color:var(--steel); font-size:14px; }
+  .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 18px; }
+  .fact { display:flex; flex-direction:column; justify-content:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center; }
+  .fact b { display:block; font-size:18px; }
+  .fact span { font-size:12px; color:var(--steel); }
+  section { margin:16px 18px 0; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  h2 { margin:0 0 10px; font-size:16px; }
+  .plan svg { width:100%; height:auto; display:block; }
+  .plan .note { font-size:12px; color:var(--steel); margin-top:8px; }
+  .photos { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .slot { aspect-ratio:4/3; border:1.5px dashed #B9B3A6; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; color:var(--steel); font-size:12px; gap:4px; }
+  .slot b { color:var(--ink); font-size:13px; }
+  .row { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:1.7; }
+  .row:last-child { border-bottom:0; }
+  .row i { font-style:normal; width:26px; flex:none; text-align:center; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:var(--navy2); color:var(--navy); border-radius:20px; padding:5px 12px; font-size:13px; }
+  .demo { margin:16px 18px 0; font-size:12px; color:var(--steel); text-align:center; line-height:1.8; }
+  .fact b.word { font-family:inherit; font-size:14px; line-height:1.5; padding-top:2px; }
+  .cost .row div:last-child { margin-inline-start:auto; }
+  .cost .tot { font-weight:700; }
+  .photoNote { font-size:12px; color:var(--steel); margin-top:10px; line-height:1.8; }
+  .slot svg { width:30px; height:30px; }
+  .shade { position:fixed; inset:0; z-index:5; background:rgba(22,24,29,.35); }
+  .sheet { position:fixed; z-index:6; left:0; right:0; bottom:0; background:var(--card); border-radius:18px 18px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); }
+  .sheet h3 { margin:0 0 4px; font-size:18px; }
+  .sheet p { margin:0 0 12px; font-size:13px; color:var(--steel); }
+  .times { display:flex; gap:8px; margin-bottom:10px; }
+  .times button { flex:1; font:inherit; font-size:14px; padding:10px 4px; border:1px solid var(--line); background:var(--paper); border-radius:10px; color:var(--ink); }
+  .times button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .sheet input { width:100%; font:inherit; font-size:15px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:12px; }
+  .sheet .visit { width:100%; }
+  .back { display:block; margin:10px auto 0; font:inherit; font-size:14px; background:none; border:0; color:var(--steel); }
+  .hide { display:none !important; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:12px 18px calc(12px + env(safe-area-inset-bottom)); display:flex; gap:10px; }
+  .visit { flex:1; font:inherit; font-weight:700; font-size:16px; background:var(--navy); color:#fff; border:0; border-radius:12px; padding:13px; }
+  .share { font:inherit; font-size:14px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:13px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title"></h1>
+    <div class="area" id="area"></div>
+  </div>
+  <button class="lang" id="lang">EN</button>
+</header>
+<div class="price"><b class="num" id="price"></b><span id="per"></span></div>
+<div class="facts" id="facts"></div>
+
+<section class="plan">
+  <h2 id="hPlan"></h2>
+  <div id="svg"></div>
+  <div class="note" id="planNote"></div>
+</section>
+
+<section>
+  <h2 id="hPhotos"></h2>
+  <div class="photos" id="photos"></div>
+  <div class="photoNote" id="photoNote"></div>
+</section>
+
+<section>
+  <h2 id="hLife"></h2>
+  <div id="life"></div>
+</section>
+
+<section class="cost">
+  <h2 id="hCost"></h2>
+  <div id="cost"></div>
+</section>
+
+<section>
+  <h2 id="hInc"></h2>
+  <div class="chips" id="inc"></div>
+</section>
+
+<section>
+  <h2 id="hTerms"></h2>
+  <div id="terms"></div>
+</section>
+
+<div class="demo" id="demo"></div>
+
+<div class="shade hide" id="shade"></div>
+<div class="sheet hide" id="sheet">
+  <h3 id="sTitle"></h3>
+  <p id="sSub"></p>
+  <div class="times" id="times"></div>
+  <input id="who" autocomplete="name">
+  <button class="visit" id="go"></button>
+  <button class="back" id="back"></button>
+</div>
+
+<div class="bar">
+  <button class="visit" id="visit"></button>
+  <button class="share" id="share"></button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let F, L = "ar", when = -1;
+const T = {
+  ar: { per: "بالشهر", m2: "m²", rooms: "غرف نوم", baths: "حمّامات", floor: "الطابق", lift: "أسانسور", noLift: "بلا أسانسور", size: "المساحة",
+        hPlan: "خريطة الشقة", planNote: "رسم من الملف، مش مخطط مهندس.", hPhotos: "الصور", photoSlot: "حطّ صورة حقيقية هون",
+        hLife: "الكهربا والمي والموقف", hInc: "شو موجود بالشقة", hTerms: "التأمين والشروط", deposit: "التأمين",
+        visit: "بدي زور الشقة", share: "شارك", copied: "انتسخ الرابط ✓", other: "عربي",
+        demo: "مثال وهمي: الشقة والرقم مش حقيقيين، والرسالة ما بتوصل لحدا.",
+        hCost: "شو بتدفع بالشهر", total: "المجموع", plusGen: "+ المولّد",
+        photoNote: "الصور بيحطّها المالك: صور حقيقية للشقة. ما حطّينا صور مولّدة، لأن صورة مش حقيقية لشقة بتضلّل.",
+        sTitle: "بدي زور الشقة", sSub: "بتوصل رسالة واتساب للمالك، وهو بيردّ وبيحدّد الموعد.",
+        times: ["الصبح", "بعد الضهر", "المسا"], who: "اسمك", go: "بعت عالواتساب", back: "رجوع",
+        msg: (f, w, n) => [`مرحبا، شفت إعلان ${f.title.ar} (${area(f.size)}، ${money(f.price)} بالشهر).`, `بدي زور الشقة${w ? "، أحسن وقت إلي " + w : ""}.`, n && `اسمي ${n}.`].filter(Boolean).join("\n") },
+  en: { per: "a month", m2: "m²", rooms: "bedrooms", baths: "bathrooms", floor: "floor", lift: "lift", noLift: "no lift", size: "size",
+        hPlan: "Floor plan", planNote: "Drawn from the data file, not an architect's plan.", hPhotos: "Photos", photoSlot: "Put a real photo here",
+        hLife: "Power, water and parking", hInc: "What's in the flat", hTerms: "Deposit and terms", deposit: "Deposit",
+        visit: "I want to visit", share: "Share", copied: "Link copied ✓", other: "EN",
+        demo: "Sample: the flat and the number are made up, so the message reaches no one.",
+        hCost: "What you pay each month", total: "Total", plusGen: "+ generator",
+        photoNote: "The owner adds real photos of the flat. We used no generated photos: a fake photo of a flat misleads.",
+        sTitle: "I want to visit", sSub: "A WhatsApp message goes to the owner, who replies and sets the time.",
+        times: ["Morning", "Afternoon", "Evening"], who: "Your name", go: "Send on WhatsApp", back: "Back",
+        msg: (f, w, n) => [`Hello, I saw the listing: ${f.title.en} (${area(f.size)}, ${money(f.price)} a month).`, `I'd like to visit${w ? ", best time for me: " + w.toLowerCase() : ""}.`, n && `My name is ${n}.`].filter(Boolean).join("\n") }
+};
+const money = n => "⁦" + F.currency + n + "⁩";
+// keep numbers with units (2 m³, 10 A, 24/24) left-to-right inside Arabic text
+const iso = t => L === "ar" ? t.replace(/\d[\d./]*(?: ?(?:m²|m³|A)(?![A-Za-z]))?/g, m => "⁦" + m + "⁩") : t;
+// keep "120 m²" left-to-right inside Arabic text
+const area = n => "⁦" + n + " m²⁩";
+
+fetch("flat.json").then(r => r.json()).then(d => { F = d; draw(); });
+
+function plan() {
+  const s = 30, W = 12 * s, H = 10 * s;
+  const rects = F.rooms.map(r => {
+    const x = r.x * s, y = r.y * s, w = r.w * s, h = r.h * s, a = r.w * r.h;
+    return `<g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FBFAF7" stroke="#16181D" stroke-width="2"/>
+      <text x="${x + w / 2}" y="${y + h / 2 - 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#16181D">${r[L]}</text>
+      <text x="${x + w / 2}" y="${y + h / 2 + 14}" text-anchor="middle" font-size="11" fill="#6A6D73" font-family="'JetBrains Mono',monospace" style="direction:ltr;unicode-bidi:embed">${a} m²</text>
+    </g>`;
+  }).join("");
+  return `<svg viewBox="-4 -4 ${W + 8} ${H + 8}" xmlns="http://www.w3.org/2000/svg">${rects}<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#16181D" stroke-width="4"/></svg>`;
+}
+
+function draw() {
+  const t = T[L], f = F;
+  document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  $("title").textContent = f.title[L];
+  $("area").textContent = f.area[L];
+  $("price").textContent = f.currency + f.price;
+  $("per").textContent = t.per;
+  $("facts").innerHTML = [
+    [`<span class="num">${f.size} m²</span>`, t.size],
+    [`<span class="num">${f.bedrooms}</span>`, t.rooms],
+    [`<span class="num">${f.bathrooms}</span>`, t.baths],
+    [`<span class="num">${f.floor}/${f.floors}</span>`, t.floor],
+    [f.lift ? "✓" : "—", f.lift ? t.lift : t.noLift],
+    [f.furnished[L], "", "word"]
+  ].map(([b, s, c]) => `<div class="fact"><b class="${c || ""}">${b}</b><span>${s}</span></div>`).join("");
+  $("hPlan").textContent = t.hPlan; $("svg").innerHTML = plan(); $("planNote").textContent = t.planNote;
+  $("hPhotos").textContent = t.hPhotos;
+  const cam = `<svg viewBox="0 0 30 30" fill="none" stroke="#9A9488" stroke-width="1.6"><rect x="3" y="8" width="24" height="17" rx="2"/><path d="M10 8l2-3h6l2 3"/><circle cx="15" cy="16.5" r="4.5"/></svg>`;
+  $("photos").innerHTML = f.photos.map(p => `<div class="slot">${cam}<b>${p[L]}</b>${t.photoSlot}</div>`).join("");
+  $("photoNote").textContent = t.photoNote;
+  $("hCost").textContent = t.hCost;
+  const known = f.monthly.filter(m => m.usd).reduce((a, m) => a + m.usd, 0);
+  $("cost").innerHTML = f.monthly.map(m => `<div class="row"><div>${m[L]}</div><div>${m.usd ? `<span class="num">${money(m.usd)}</span>` : m.note[L]}</div></div>`).join("")
+    + `<div class="row tot"><div>${t.total}</div><div><span class="num">${money(known)}</span> ${t.plusGen}</div></div>`;
+  $("sTitle").textContent = t.sTitle; $("sSub").textContent = t.sSub;
+  $("times").innerHTML = t.times.map((x, i) => `<button data-t="${i}" class="${i === when ? "on" : ""}">${x}</button>`).join("");
+  $("who").placeholder = t.who; $("go").textContent = t.go; $("back").textContent = t.back;
+  $("hLife").textContent = t.hLife;
+  $("life").innerHTML = [
+    ["⚡", f.power.edl[L]], ["🔌", f.power.generator[L]], ["↕", f.power.lift[L]], ["💧", f.water[L]], ["🚗", f.parking[L]]
+  ].map(([i, s]) => `<div class="row"><i>${i}</i><div>${iso(s)}</div></div>`).join("");
+  $("hInc").textContent = t.hInc;
+  $("inc").innerHTML = f.included.map(x => `<span class="chip">${x[L]}</span>`).join("");
+  $("hTerms").textContent = t.hTerms;
+  $("terms").innerHTML = `<div class="row"><i>$</i><div>${t.deposit}: <span class="num">${money(f.deposit.usd)}</span> · ${f.deposit[L]}</div></div>`
+    + f.terms.map(x => `<div class="row"><i>·</i><div>${x[L]}</div></div>`).join("")
+    + `<div class="row"><i>📅</i><div>${f.available[L]}</div></div>`;
+  $("demo").textContent = f.demo ? t.demo : "";
+  $("visit").textContent = t.visit; $("share").textContent = t.share;
+  $("lang").textContent = L === "ar" ? "EN" : "عربي";
+}
+
+$("lang").onclick = () => { L = L === "ar" ? "en" : "ar"; draw(); };
+const sheet = open => { $("sheet").classList.toggle("hide", !open); $("shade").classList.toggle("hide", !open); document.querySelector(".bar").classList.toggle("hide", open); };
+$("visit").onclick = () => sheet(true);
+$("back").onclick = $("shade").onclick = () => sheet(false);
+$("times").onclick = e => { const b = e.target.closest("button"); if (!b) return; when = +b.dataset.t; draw(); };
+const message = () => T[L].msg(F, when >= 0 ? T[L].times[when] : "", $("who").value.trim());
+$("go").onclick = () => window.open(`https://wa.me/${F.contact.whatsapp}?text=${encodeURIComponent(message())}`, "_blank");
+$("share").onclick = async () => {
+  const url = location.href.split("?")[0];
+  if (navigator.share) { try { await navigator.share({ title: F.title[L], url }); } catch (e) {} return; }
+  await navigator.clipboard.writeText(url);
+  $("share").textContent = T[L].copied; setTimeout(() => $("share").textContent = T[L].share, 1400);
+};
+</script>
+</body>
+</html>
