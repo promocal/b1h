@@ -1,0 +1,39 @@
+{
+  "title": { "ar": "بطاقات دراسة", "en": "Study cards" },
+  "tag": { "ar": "من ملاحظاتك إنت", "en": "Made from your own notes" },
+  "sampleNote": {
+    "ar": "ملاحظات مثال (علوم وجغرافيا)، مكتوبة للتجربة. حطّ ملاحظاتك محلّها.",
+    "en": "Sample notes (science and geography), written for the demo. Put your own notes instead."
+  },
+  "sample": {
+    "ar": [
+      "عاصمة لبنان — بيروت",
+      "أطول نهر بلبنان — الليطاني",
+      "أعلى قمة بلبنان — القرنة السودا",
+      "أكبر محيط بالعالم — المحيط الهادئ",
+      "كم كوكب بالمجموعة الشمسية؟ — 8",
+      "أكبر كوكب — المشتري",
+      "شو بيعمل النبات بالضو؟ — التمثيل الضوئي",
+      "الغاز اللي منتنفّسو لنعيش — الأوكسجين",
+      "المي بتغلي على كم درجة؟ — 100 درجة",
+      "كم عضمة بجسم الإنسان الكبير؟ — 206"
+    ],
+    "en": [
+      "Capital of Lebanon — Beirut",
+      "Longest river in Lebanon — the Litani",
+      "Highest peak in Lebanon — Qurnat as Sawda",
+      "Largest ocean — the Pacific",
+      "How many planets in the solar system? — 8",
+      "Largest planet — Jupiter",
+      "What do plants do with light? — Photosynthesis",
+      "The gas we breathe to live — Oxygen",
+      "Water boils at? — 100°C",
+      "Bones in an adult human body? — 206"
+    ]
+  },
+  "separators": ["—", " - ", ":"],
+  "honest": {
+    "ar": "الأسئلة من النص اللي بتكتبو إنت. مش AI بيقرا كتابك. ومحفوظة على هالتلفون بس.",
+    "en": "The questions come from the text you write. It is not an AI reading your book. Saved on this phone only."
+  }
+}

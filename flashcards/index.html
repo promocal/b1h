@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطاقات دراسة · Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load in the background: the page works before they arrive -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root { --desk:#EEF0F2; --card:#FFFDF8; --ink:#1B2433; --navy:#22406B; --steel:#6B7280; --line:#D9DDE3; --rule:#C9D6EA; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--desk); color:var(--ink); font-family:"IBM Plex Sans Arabic",system-ui,sans-serif; }
+  .mono { font-family:"IBM Plex Mono",monospace; direction:ltr; unicode-bidi:isolate; }
+  header { display:flex; align-items:flex-start; justify-content:space-between; padding:20px 18px 8px; }
+  h1 { margin:0; font-size:25px; font-weight:700; }
+  .tag { color:var(--steel); font-size:14px; margin-top:2px; }
+  #lang { font:inherit; font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:700; border:1px solid var(--ink); background:none; color:var(--ink); border-radius:8px; padding:6px 10px; }
+  .tabs { display:flex; gap:8px; padding:8px 18px; }
+  .tabs button { flex:1; font:inherit; font-size:14px; padding:10px; border:1px solid var(--line); background:#fff; border-radius:10px; color:var(--ink); }
+  .tabs button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  section { padding:8px 18px 28px; }
+  .hint { font-size:14px; color:var(--steel); line-height:1.7; margin:6px 0 10px; }
+  .hint b { color:var(--ink); }
+  textarea { width:100%; min-height:300px; font:inherit; font-size:15px; line-height:1.9; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card);
+    background-image:repeating-linear-gradient(transparent 0 27.5px, var(--rule) 27.5px 28.5px); background-attachment:local; background-position:0 12px; color:var(--ink); resize:vertical; }
+  .row { display:flex; gap:10px; align-items:center; margin-top:12px; }
+  .btn { font:inherit; font-weight:700; font-size:15px; border-radius:12px; padding:13px 16px; border:1px solid var(--navy); background:var(--navy); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--ink); border-color:var(--line); font-weight:600; }
+  .btn:disabled { opacity:.35; }
+  .grow { flex:1; }
+  .note { font-size:13px; color:var(--steel); margin-top:10px; line-height:1.7; }
+  .meta { display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--steel); margin:6px 0 12px; }
+  .stage { perspective:1200px; }
+  .card { position:relative; height:300px; transform-style:preserve-3d; transition:transform .45s cubic-bezier(.16,1,.3,1); cursor:pointer; }
+  .card.flip { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--card); border:1px solid var(--line); border-radius:14px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; padding:28px 22px; text-align:center; }
+  .face::before { content:""; position:absolute; left:0; right:0; top:52px; border-top:2px solid var(--rule); }
+  .face .k { position:absolute; top:16px; inset-inline-start:18px; font-size:12px; letter-spacing:.12em; color:var(--steel); }
+  .face .t { font-size:26px; font-weight:700; line-height:1.6; }
+  .face.back { transform:rotateY(180deg); }
+  .face.back .t { color:var(--navy); }
+  .face .tap { position:absolute; bottom:14px; font-size:13px; color:var(--steel); }
+  .marks { display:flex; gap:10px; margin-top:14px; }
+  .marks .btn { flex:1; }
+  .no { background:#fff; color:var(--ink); border-color:var(--ink); }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-top:4px; }
+  .bar i { display:block; height:100%; background:var(--navy); }
+  .score { text-align:center; padding:26px 10px 10px; }
+  .score .big { font-size:64px; font-weight:700; }
+  .missed { list-style:none; padding:0; margin:14px 0; }
+  .missed li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:15px; }
+  .missed li span { color:var(--navy); font-weight:700; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title"></h1>
+    <div class="tag" id="tag"></div>
+  </div>
+  <button id="lang" type="button">EN</button>
+</header>
+<div class="tabs">
+  <button id="tNotes" data-i="notes" class="on"></button>
+  <button id="tStudy" data-i="study"></button>
+</div>
+
+<section id="notes">
+  <div class="hint" id="howto"></div>
+  <textarea id="text" dir="auto" spellcheck="false"></textarea>
+  <div class="row">
+    <button class="btn grow" id="make"></button>
+    <button class="btn ghost" id="sample" data-i="sampleBtn"></button>
+  </div>
+  <div class="note" id="skipped"></div>
+  <div class="note" id="sampleNote"></div>
+  <div class="note" id="honest"></div>
+</section>
+
+<section id="study" class="hide">
+  <div class="meta"><span id="round"></span><span class="mono" id="pos"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div style="height:14px"></div>
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="face front"><span class="k" data-i="q"></span><div class="t" id="q" dir="auto"></div><span class="tap" data-i="tap"></span></div>
+      <div class="face back"><span class="k" data-i="a"></span><div class="t" id="a" dir="auto"></div></div>
+    </div>
+  </div>
+  <div class="marks">
+    <button class="btn no" id="miss" data-i="miss"></button>
+    <button class="btn" id="know" data-i="know"></button>
+  </div>
+  <div class="row"><button class="btn ghost grow" id="shuffle" data-i="shuffle"></button></div>
+</section>
+
+<section id="done" class="hide">
+  <div class="score">
+    <div data-i="score"></div>
+    <div class="big mono" id="final"></div>
+  </div>
+  <ul class="missed" id="missedList"></ul>
+  <div class="row"><button class="btn grow" id="again"></button></div>
+  <div class="row"><button class="btn ghost grow" id="restart" data-i="restart"></button></div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "b1h-flashcards";
+const T = {
+  ar: { notes:"ملاحظاتي", study:"دراسة", howto:"كل سطر بطاقة: <b>سؤال — جواب</b> (أو <b>term: definition</b>).",
+        make:n => `اعمل البطاقات (${n})`, sampleBtn:"رجّع المثال", skipped:n => `${n} سطر بلا «—» أو «:» ما صار بطاقة.`,
+        q:"سؤال", a:"جواب", tap:"كبس لتقلب", miss:"ما عرفتها", know:"عرفتها", shuffle:"خلط",
+        round:n => n === 1 ? "الجولة 1" : `الجولة ${n} · بس اللي ما عرفتها`, score:"عرفت",
+        again:n => `جولة تانية: الـ${n} اللي ما عرفتها`, restart:"من الأول", allDone:"عرفتهن كلّن ✓", empty:"ما في بطاقات بعد" },
+  en: { notes:"My notes", study:"Study", howto:"One card per line: <b>question — answer</b> (or <b>term: definition</b>).",
+        make:n => `Make the cards (${n})`, sampleBtn:"Sample notes", skipped:n => `${n} line(s) without «—» or «:» were skipped.`,
+        q:"QUESTION", a:"ANSWER", tap:"Tap to flip", miss:"Didn't know", know:"Knew it", shuffle:"Shuffle",
+        round:n => n === 1 ? "Round 1" : `Round ${n} · missed only`, score:"You knew",
+        again:n => `Round 2: the ${n} you missed`, restart:"Start over", allDone:"You knew them all ✓", empty:"No cards yet" }
+};
+let D, S = JSON.parse(localStorage.getItem(KEY) || "null") || {};
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const t = k => T[S.lang || "ar"][k];
+const esc = x => x.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+// numbers and Latin words stay left-to-right inside Arabic (100°C, 206, DNA)
+const ltr = x => esc(x).replace(/[A-Za-z0-9][A-Za-z0-9°%.,:/+\-]*(?: [A-Za-z0-9][A-Za-z0-9°%.,:/+\-]*)*/g, m => `<bdi dir="ltr">${m}</bdi>`);
+const isSample = () => S.notes === D.sample[S.lang].join("\n");
+
+// "question — answer" / "term: definition"
+function parse(text) {
+  const cards = []; let skipped = 0;
+  text.split("\n").map(l => l.trim()).filter(Boolean).forEach(l => {
+    let m = l.match(/^(.+?)\s*[—–]\s*(.+)$/) || l.match(/^(.+?)\s+-\s+(.+)$/) || l.match(/^(.+?):\s*(.+)$/);
+    if (m) cards.push({ q: m[1].trim(), a: m[2].trim() }); else skipped++;
+  });
+  return { cards, skipped };
+}
+
+fetch("deck.json").then(r => r.json()).then(d => {
+  D = d;
+  if (!S.lang) S.lang = "ar";
+  if (S.notes == null) S.notes = D.sample[S.lang].join("\n");
+  $("text").value = S.notes;
+  draw();
+  if (S.run) show(S.run.done ? "done" : "study"); else show("notes");
+});
+
+function draw() {
+  const L = S.lang;
+  document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  $("lang").textContent = L === "ar" ? "EN" : "عربي";
+  $("title").textContent = D.title[L]; $("tag").textContent = D.tag[L];
+  document.querySelectorAll("[data-i]").forEach(el => { const v = t(el.dataset.i); if (typeof v === "string") el.textContent = v; });
+  $("howto").innerHTML = t("howto");
+  $("sampleNote").textContent = D.sampleNote[L];
+  $("honest").textContent = D.honest[L];
+  notes();
+  if (S.run) { card(); end(); }
+}
+
+function notes() {
+  const p = parse($("text").value);
+  $("make").textContent = t("make")(p.cards.length);
+  $("make").disabled = !p.cards.length;
+  $("skipped").textContent = p.skipped ? t("skipped")(p.skipped) : "";
+  $("sampleNote").classList.toggle("hide", !isSample());
+}
+$("text").oninput = () => { S.notes = $("text").value; save(); notes(); };
+$("sample").onclick = () => { $("text").value = S.notes = D.sample[S.lang].join("\n"); save(); notes(); };
+
+function start(order, round) {
+  S.run = { cards: parse(S.notes).cards, sample: isSample(), order, i: 0, round, known: [], missed: [], done: false };
+  save(); card(); show("study");
+}
+$("make").onclick = () => { const n = parse(S.notes).cards.length; start([...Array(n).keys()], 1); };
+
+function card() {
+  const R = S.run; if (!R || R.done) return;
+  const c = R.cards[R.order[R.i]];
+  $("card").classList.remove("flip");
+  $("q").innerHTML = ltr(c.q); $("a").innerHTML = ltr(c.a);
+  $("round").textContent = t("round")(R.round);
+  $("pos").textContent = `${R.i + 1} / ${R.order.length}`;
+  $("fill").style.width = (R.i / R.order.length * 100) + "%";
+}
+$("card").onclick = () => $("card").classList.toggle("flip");
+
+function mark(knew) {
+  const R = S.run; const id = R.order[R.i];
+  (knew ? R.known : R.missed).push(id);
+  R.i++;
+  if (R.i >= R.order.length) { R.done = true; save(); end(); show("done"); }
+  else { save(); card(); }
+}
+$("know").onclick = () => mark(true);
+$("miss").onclick = () => mark(false);
+
+$("shuffle").onclick = () => {
+  const R = S.run, rest = R.order.slice(R.i);
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+  R.order = R.order.slice(0, R.i).concat(rest); save(); card();
+};
+
+function end() {
+  const R = S.run; if (!R || !R.done) return;
+  $("final").textContent = `${R.known.length} / ${R.order.length}`;
+  $("missedList").innerHTML = R.missed.map(id => `<li>${ltr(R.cards[id].q)} — <span>${ltr(R.cards[id].a)}</span></li>`).join("");
+  $("again").textContent = R.missed.length ? t("again")(R.missed.length) : t("allDone");
+  $("again").disabled = !R.missed.length;
+}
+$("again").onclick = () => start(S.run.missed.slice(), S.run.round + 1);
+$("restart").onclick = () => { S.run = null; save(); show("notes"); };
+
+function show(v) {
+  ["notes", "study", "done"].forEach(x => $(x).classList.toggle("hide", x !== v));
+  $("tNotes").classList.toggle("on", v === "notes"); $("tStudy").classList.toggle("on", v !== "notes");
+}
+$("tNotes").onclick = () => show("notes");
+$("tStudy").onclick = () => { if (S.run) show(S.run.done ? "done" : "study"); else $("make").click(); };
+
+$("lang").onclick = () => {
+  const wasSample = isSample();
+  S.lang = S.lang === "ar" ? "en" : "ar";
+  if (wasSample) { S.notes = D.sample[S.lang].join("\n"); $("text").value = S.notes; }
+  // sample cards follow the page language (same order, same progress)
+  if (S.run && S.run.sample) S.run.cards = parse(D.sample[S.lang].join("\n")).cards;
+  save(); draw();
+};
+</script>
+</body>
+</html>
