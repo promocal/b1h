@@ -6,7 +6,8 @@
 <title>شقة للإيجار</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- fonts load in the background: the page fills at once, even on a slow connection -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root { --paper:#F5F3EE; --card:#FFFFFF; --ink:#16181D; --steel:#6A6D73; --line:#E1DDD4; --navy:#1F3A5F; --navy2:#E6ECF3; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
