@@ -6,7 +6,8 @@
 <title>عاداتي · Habit tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- fonts load in the background: the habits must not wait for them -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root { --paper:#F4F2EE; --card:#FFFFFF; --ink:#141414; --steel:#6B6B6B; --line:#E2DED6; --navy:#1F3A5F; --navy2:#E3E8EF; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -15,16 +16,16 @@
   header { padding:22px 18px 6px; display:flex; align-items:flex-start; justify-content:space-between; }
   h1 { margin:0; font-size:26px; font-weight:700; }
   .date { color:var(--steel); font-size:14px; margin-top:2px; }
-  .lang { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; border:1px solid var(--line); background:var(--card); border-radius:9px; padding:7px 10px; color:var(--ink); }
+  .lang { font-family:"JetBrains Mono",ui-monospace,Menlo,monospace; font-size:13px; font-weight:700; border:1px solid var(--line); background:var(--card); border-radius:9px; padding:7px 10px; color:var(--ink); }
   .sum { margin:8px 18px 4px; font-size:14px; color:var(--steel); }
-  .sum b { font-family:"JetBrains Mono",monospace; color:var(--ink); font-size:16px; }
+  .sum b { font-family:"JetBrains Mono",ui-monospace,Menlo,monospace; color:var(--ink); font-size:16px; }
   .list { padding:8px 18px; display:grid; gap:12px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; gap:14px; }
   .side { flex:1; display:flex; flex-direction:column; gap:8px; min-width:0; }
   .nm { font-weight:700; font-size:16px; line-height:1.5; }
   .st { font-size:13px; color:var(--steel); }
-  .st b { font-family:"JetBrains Mono",monospace; font-size:22px; color:var(--ink); }
-  .st bdi { font-family:"JetBrains Mono",monospace; color:var(--ink); }
+  .st b { font-family:"JetBrains Mono",ui-monospace,Menlo,monospace; font-size:22px; color:var(--ink); }
+  .st bdi { font-family:"JetBrains Mono",ui-monospace,Menlo,monospace; color:var(--ink); }
   .tick { font:inherit; font-size:14px; font-weight:600; border:1.5px solid var(--navy); background:var(--card); color:var(--navy); border-radius:11px; padding:9px 10px; margin-top:auto; }
   .tick.on { background:var(--navy); color:#fff; }
   .ed { font:inherit; font-size:12px; background:none; border:0; color:var(--steel); padding:0; text-align:start; }
