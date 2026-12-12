@@ -1,0 +1,128 @@
+{
+  "app": {
+    "ar": "عاداتي",
+    "en": "My habits"
+  },
+  "storageKey": "b1h-habits-v1",
+  "weekStartsOn": 1,
+  "suggestions": [
+    {
+      "ar": "شرب 8 كبايات مي",
+      "en": "Drink 8 glasses of water"
+    },
+    {
+      "ar": "مشي 20 دقيقة",
+      "en": "Walk 20 minutes"
+    },
+    {
+      "ar": "قراءة 10 صفحات",
+      "en": "Read 10 pages"
+    },
+    {
+      "ar": "نوم قبل 12",
+      "en": "Sleep before 12"
+    },
+    {
+      "ar": "بلا تلفون بالتخت",
+      "en": "No phone in bed"
+    }
+  ],
+  "text": {
+    "today": {
+      "ar": "اليوم",
+      "en": "Today"
+    },
+    "doneToday": {
+      "ar": "خلصت اليوم",
+      "en": "done today"
+    },
+    "streak": {
+      "ar": "ورا بعض",
+      "en": "in a row"
+    },
+    "days": {
+      "ar": "يوم",
+      "en": "days"
+    },
+    "thisMonth": {
+      "ar": "هالشهر",
+      "en": "This month"
+    },
+    "add": {
+      "ar": "+ عادة جديدة",
+      "en": "+ New habit"
+    },
+    "name": {
+      "ar": "اسم العادة",
+      "en": "Habit name"
+    },
+    "save": {
+      "ar": "حفظ",
+      "en": "Save"
+    },
+    "edit": {
+      "ar": "تعديل",
+      "en": "Edit"
+    },
+    "delete": {
+      "ar": "محي العادة",
+      "en": "Delete habit"
+    },
+    "confirmDelete": {
+      "ar": "أكيد بدك تمحي «{name}» وكل أيامها؟",
+      "en": "Delete “{name}” and all its days?"
+    },
+    "cancel": {
+      "ar": "رجوع",
+      "en": "Back"
+    },
+    "emptyTitle": {
+      "ar": "ما في عادات بعد",
+      "en": "No habits yet"
+    },
+    "emptyHint": {
+      "ar": "اختار وحدة لتبلّش، أو اكتب عادتك.",
+      "en": "Pick one to start, or write your own."
+    },
+    "tapToFix": {
+      "ar": "كبسة على أي يوم فات بتعلّمو أو بتشيلو.",
+      "en": "Tap any past day to tick or untick it."
+    },
+    "limit": {
+      "ar": "محفوظة على هالتلفون بس، وما في تذكير: لازم تفتحها إنت.",
+      "en": "Saved on this phone only, and no reminders: you have to open it."
+    },
+    "doneTodaySum": {
+      "ar": "خلصت اليوم",
+      "en": "Done today"
+    },
+    "tick": {
+      "ar": "علّم اليوم",
+      "en": "Tick today"
+    },
+    "day": {
+      "ar": "يوم",
+      "en": "day"
+    }
+  },
+  "weekdays": {
+    "ar": [
+      "ن",
+      "ث",
+      "ر",
+      "خ",
+      "ج",
+      "س",
+      "ح"
+    ],
+    "en": [
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+      "S"
+    ]
+  }
+}

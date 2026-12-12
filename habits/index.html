@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عاداتي · Habit tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F4F2EE; --card:#FFFFFF; --ink:#141414; --steel:#6B6B6B; --line:#E2DED6; --navy:#1F3A5F; --navy2:#E3E8EF; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Kufi Arabic",system-ui,sans-serif; }
+  body { padding-bottom:40px; }
+  header { padding:22px 18px 6px; display:flex; align-items:flex-start; justify-content:space-between; }
+  h1 { margin:0; font-size:26px; font-weight:700; }
+  .date { color:var(--steel); font-size:14px; margin-top:2px; }
+  .lang { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; border:1px solid var(--line); background:var(--card); border-radius:9px; padding:7px 10px; color:var(--ink); }
+  .sum { margin:8px 18px 4px; font-size:14px; color:var(--steel); }
+  .sum b { font-family:"JetBrains Mono",monospace; color:var(--ink); font-size:16px; }
+  .list { padding:8px 18px; display:grid; gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; gap:14px; }
+  .side { flex:1; display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .nm { font-weight:700; font-size:16px; line-height:1.5; }
+  .st { font-size:13px; color:var(--steel); }
+  .st b { font-family:"JetBrains Mono",monospace; font-size:22px; color:var(--ink); }
+  .st bdi { font-family:"JetBrains Mono",monospace; color:var(--ink); }
+  .tick { font:inherit; font-size:14px; font-weight:600; border:1.5px solid var(--navy); background:var(--card); color:var(--navy); border-radius:11px; padding:9px 10px; margin-top:auto; }
+  .tick.on { background:var(--navy); color:#fff; }
+  .ed { font:inherit; font-size:12px; background:none; border:0; color:var(--steel); padding:0; text-align:start; }
+  .month { width:150px; flex:none; }
+  .mname { font-size:12px; color:var(--steel); margin-bottom:6px; }
+  .grid { display:grid; grid-template-columns:repeat(7, 16px); gap:5px; }
+  .wd { font-size:9.5px; color:var(--steel); text-align:center; line-height:16px; }
+  .d { width:16px; height:16px; border-radius:50%; border:1.5px solid var(--line); background:none; padding:0; }
+  .d.on { background:var(--navy); border-color:var(--navy); }
+  .d.today { outline:2px solid var(--ink); outline-offset:1px; }
+  .d.fut { border-style:dashed; opacity:.5; }
+  .d.pad { visibility:hidden; }
+  .add { display:block; margin:6px 18px; width:calc(100% - 36px); font:inherit; font-weight:700; font-size:15px; padding:13px; border:1.5px dashed var(--steel); background:none; border-radius:12px; color:var(--ink); }
+  .empty { margin:24px 18px 8px; text-align:center; }
+  .empty h2 { margin:0; font-size:20px; }
+  .empty p { margin:6px 0 14px; color:var(--steel); font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .chip { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); border-radius:20px; padding:8px 14px; color:var(--ink); }
+  .note { margin:18px 18px 0; font-size:12.5px; color:var(--steel); line-height:1.8; border-top:1px solid var(--line); padding-top:12px; }
+  .shade { position:fixed; inset:0; background:rgba(20,20,20,.35); }
+  .sheet { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-radius:18px 18px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); }
+  .sheet h3 { margin:0 0 10px; font-size:18px; }
+  .sheet input { width:100%; font:inherit; font-size:16px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--paper); }
+  .sheet .chips { justify-content:flex-start; margin-top:10px; }
+  .btn { display:block; width:100%; margin-top:12px; font:inherit; font-weight:700; font-size:15px; background:var(--ink); color:#fff; border:0; border-radius:12px; padding:13px; }
+  .del { display:block; width:100%; margin-top:8px; font:inherit; font-size:14px; background:none; border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:11px; }
+  .back { display:block; margin:10px auto 0; font:inherit; font-size:14px; background:none; border:0; color:var(--steel); }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title"></h1>
+    <div class="date" id="date"></div>
+  </div>
+  <button class="lang" id="lang">EN</button>
+</header>
+<div class="sum" id="sum"></div>
+<div class="empty hide" id="empty">
+  <h2 id="eTitle"></h2>
+  <p id="eHint"></p>
+  <div class="chips" id="eChips"></div>
+</div>
+<div class="list" id="list"></div>
+<button class="add" id="add"></button>
+<div class="note" id="note"></div>
+
+<div class="shade hide" id="shade"></div>
+<div class="sheet hide" id="sheet">
+  <h3 id="sTitle"></h3>
+  <input id="sName" autocomplete="off">
+  <div class="chips" id="sChips"></div>
+  <button class="btn" id="sSave"></button>
+  <button class="del hide" id="sDel"></button>
+  <button class="back" id="sBack"></button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let H, S, editing = null;
+
+fetch("habits.json").then(r => r.json()).then(d => {
+  H = d;
+  S = JSON.parse(localStorage.getItem(H.storageKey) || "null") || { lang: "ar", habits: [] };
+  draw();
+});
+
+const t = k => H.text[k][S.lang];
+const save = () => localStorage.setItem(H.storageKey, JSON.stringify(S));
+// local day (not UTC): Beirut is ahead of UTC, toISOString gave the day before
+const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const unit = n => S.lang === "ar" ? (n >= 3 && n <= 10 ? "أيام" : "يوم") : (n === 1 ? "day" : "days");
+const loc = () => S.lang === "ar" ? "ar-LB-u-nu-latn" : "en-GB";
+const nameOf = h => h.s != null && !h.custom ? H.suggestions[h.s][S.lang] : h.name;
+const today = () => new Date();
+
+function streak(h) {
+  let d = today(), n = 0;
+  if (!h.days[key(d)]) d.setDate(d.getDate() - 1);
+  while (h.days[key(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+function monthGrid(h) {
+  const now = today(), y = now.getFullYear(), m = now.getMonth();
+  const first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate();
+  const pad = (first.getDay() - H.weekStartsOn + 7) % 7;
+  let cells = "";
+  for (let i = 0; i < pad; i++) cells += `<span class="d pad"></span>`;
+  let done = 0;
+  for (let day = 1; day <= last; day++) {
+    const d = new Date(y, m, day), k = key(d);
+    const on = !!h.days[k]; if (on) done++;
+    const fut = day > now.getDate();
+    cells += `<button class="d${on ? " on" : ""}${day === now.getDate() ? " today" : ""}${fut ? " fut" : ""}" ${fut ? "disabled" : `data-day="${h.id}|${k}"`}></button>`;
+  }
+  return { cells, done };
+}
+
+function draw() {
+  document.documentElement.lang = S.lang;
+  document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
+  $("title").textContent = H.app[S.lang];
+  $("date").textContent = today().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
+  $("lang").textContent = S.lang === "ar" ? "EN" : "ع";
+  const k = key(today());
+  const doneToday = S.habits.filter(h => h.days[k]).length;
+  $("sum").innerHTML = S.habits.length ? `${t("doneTodaySum")}: <bdi dir="ltr"><b>${doneToday} / ${S.habits.length}</b></bdi>` : "";
+  $("empty").classList.toggle("hide", S.habits.length > 0);
+  $("eTitle").textContent = t("emptyTitle");
+  $("eHint").textContent = t("emptyHint");
+  $("eChips").innerHTML = chips();
+  const monthName = today().toLocaleDateString(loc(), { month: "long" });
+  const wk = H.weekdays[S.lang].map(w => `<span class="wd">${w}</span>`).join("");
+  $("list").innerHTML = S.habits.map(h => {
+    const g = monthGrid(h), on = !!h.days[k];
+    return `<div class="card">
+      <div class="side">
+        <div class="nm">${esc(nameOf(h))}</div>
+        <div class="st"><b>${streak(h)}</b> ${unit(streak(h))} ${t("streak")}<br>${t("thisMonth")}: <bdi dir="ltr">${g.done}</bdi></div>
+        <button class="tick${on ? " on" : ""}" data-t="${h.id}">${on ? "✓ " + t("doneToday") : t("tick")}</button>
+        <button class="ed" data-e="${h.id}">${t("edit")}</button>
+      </div>
+      <div class="month"><div class="mname">${monthName}</div><div class="grid">${wk}${g.cells}</div></div>
+    </div>`;
+  }).join("");
+  $("add").textContent = t("add");
+    $("note").textContent = (S.habits.length ? t("tapToFix") + " " : "") + t("limit");
+}
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const chips = () => H.suggestions.map((s, i) => [s, i]).filter(([s, i]) => !S.habits.some(h => h.s === i)).map(([s, i]) => `<button class="chip" data-s="${i}">${esc(s[S.lang])}</button>`).join("");
+
+function addHabit(name, s) {
+  name = name.trim(); if (!name) return;
+  S.habits.push({ id: Date.now().toString(36) + S.habits.length, name, s, days: {} });
+  save(); draw();
+}
+
+function sheet(h) {
+  editing = h;
+  $("sheet").classList.remove("hide"); $("shade").classList.remove("hide");
+  $("sTitle").textContent = h ? t("edit") : t("add");
+  $("sName").placeholder = t("name");
+  $("sName").value = h ? nameOf(h) : "";
+  $("sChips").innerHTML = h ? "" : chips();
+  $("sSave").textContent = t("save");
+  $("sDel").textContent = t("delete");
+  $("sDel").classList.toggle("hide", !h);
+  $("sBack").textContent = t("cancel");
+}
+function close() { $("sheet").classList.add("hide"); $("shade").classList.add("hide"); editing = null; }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const find = id => S.habits.find(h => h.id === id);
+  if (b.dataset.t) { const h = find(b.dataset.t), k = key(today()); h.days[k] ? delete h.days[k] : h.days[k] = 1; save(); draw(); }
+  if (b.dataset.day) { const [id, k] = b.dataset.day.split("|"), h = find(id); h.days[k] ? delete h.days[k] : h.days[k] = 1; save(); draw(); }
+  if (b.dataset.e) sheet(find(b.dataset.e));
+  if (b.dataset.s) { if (b.closest("#sheet")) close(); const i = +b.dataset.s; addHabit(H.suggestions[i][S.lang], i); }
+});
+$("add").onclick = () => sheet(null);
+$("sSave").onclick = () => {
+  const name = $("sName").value.trim(); if (!name) return;
+  if (editing) { if (name !== nameOf(editing)) { editing.name = name; editing.custom = true; } save(); draw(); } else addHabit(name);
+  close();
+};
+$("sDel").onclick = () => {
+  if (!confirm(t("confirmDelete").replace("{name}", nameOf(editing)))) return;
+  S.habits = S.habits.filter(h => h !== editing); save(); close(); draw();
+};
+$("sBack").onclick = $("shade").onclick = close;
+$("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; save(); draw(); };
+</script>
+</body>
+</html>
